@@ -35,9 +35,9 @@ export function SelectedWork() {
             </h2>
           </div>
           <p className="max-w-md text-base leading-relaxed text-paper/70 md:justify-self-end">
-            Client-approved work for organisations in energy, recruitment,
-            architecture, construction, security, the non-profit sector,
-            retail and higher education.
+            Client-approved work for organisations in faith-based events,
+            higher education, architecture, energy, recruitment, construction,
+            security, the non-profit sector and retail.
           </p>
         </div>
 
