@@ -1,5 +1,7 @@
 import Image from "next/image";
 import Link from "next/link";
+import { ChevronMorph } from "@/components/motion/chevron-morph";
+import { LOGO, RISE } from "@/lib/chevron-poses";
 import { getCaseStudy } from "@/lib/work";
 
 /**
@@ -29,9 +31,10 @@ export function DeliverySection() {
         />
       </Link>
       <div className="shell grid gap-6 py-14 md:grid-cols-12 md:py-20">
+        <div className="md:col-span-4 md:col-start-2">
         <h2
           id="delivery-heading"
-          className="font-display text-3xl font-bold uppercase tracking-tight md:col-span-4 md:col-start-2 md:text-4xl"
+          className="font-display text-3xl font-bold uppercase tracking-tight md:text-4xl"
         >
           <Link
             href={`/work/${study.slug}`}
@@ -40,6 +43,13 @@ export function DeliverySection() {
             {study.name}
           </Link>
         </h2>
+        <ChevronMorph
+          poses={[LOGO, RISE]}
+          start="top 85%"
+          end="top 45%"
+          className="mt-8 hidden aspect-[200/142] h-14 md:block"
+        />
+        </div>
         <div data-reveal="up" className="md:col-span-6">
           <p className="max-w-[52ch] text-lg leading-relaxed text-paper/85 text-pretty">
             The website above is the public side of one system. Behind it,

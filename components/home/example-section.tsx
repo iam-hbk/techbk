@@ -1,6 +1,8 @@
 import Image from "next/image";
 import Link from "next/link";
 import { getCaseStudy } from "@/lib/work";
+import { ChevronMorph } from "@/components/motion/chevron-morph";
+import { CHECK, LOGO } from "@/lib/chevron-poses";
 import { SplitWords } from "@/components/motion/split-words";
 
 /**
@@ -17,6 +19,13 @@ export function ExampleSection() {
       className="bg-paper py-24 text-ink md:py-32"
     >
       <div className="shell">
+        <div className="relative">
+        <ChevronMorph
+          poses={[LOGO, CHECK]}
+          start="top 80%"
+          end="top 30%"
+          className="absolute top-1/2 right-0 hidden aspect-[200/142] h-28 -translate-y-1/2 md:block lg:h-40"
+        />
         <h2
           id="example-heading"
           data-reveal="words"
@@ -24,6 +33,7 @@ export function ExampleSection() {
         >
           <SplitWords text="From bank transfers to check‑in at the gate." />
         </h2>
+        </div>
 
         <div className="mt-14 grid gap-10 md:mt-20 md:grid-cols-12 md:gap-12">
           <div data-reveal="stagger" className="flex flex-col gap-10 md:col-span-5 md:pt-2">

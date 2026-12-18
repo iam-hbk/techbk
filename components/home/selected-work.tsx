@@ -3,6 +3,8 @@
 import Image from "next/image";
 import Link from "next/link";
 import { gsap } from "@/components/lenis-provider";
+import { ChevronMorph } from "@/components/motion/chevron-morph";
+import { logoIn, split } from "@/lib/chevron-poses";
 import { SplitChars } from "@/components/motion/split-chars";
 import { useGsapScene } from "@/hooks/use-gsap";
 import { caseStudies } from "@/lib/work";
@@ -151,7 +153,15 @@ export function SelectedWork() {
             </li>
           </ul>
           <div className="shell mt-14 pb-10">
-            <div className="h-0.5 w-full bg-white/12">
+            <div className="relative h-0.5 w-full bg-white/12">
+              <ChevronMorph
+                wide
+                poses={[logoIn, split]}
+                trigger="[data-gallery-stage]"
+                start="top 75%"
+                end="top top"
+                className="absolute -inset-x-10 top-1/2 h-10 -translate-y-1/2"
+              />
               <div
                 data-gallery-progress
                 className="h-full w-full origin-left bg-cobalt"

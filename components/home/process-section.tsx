@@ -22,8 +22,23 @@ export function ProcessSection() {
           start: "top 78%",
           end: "bottom 45%",
           scrub: 0.6,
+          invalidateOnRefresh: true,
         },
       });
+      // The ">" of the mark rides the head of the line, step to step.
+      const pointer = document.querySelector<HTMLElement>("[data-process-pointer]");
+      if (pointer) {
+        tl.fromTo(
+          pointer,
+          { x: 0 },
+          {
+            x: () => (pointer.parentElement?.offsetWidth ?? 0) - pointer.offsetWidth,
+            ease: "none",
+            duration: 1,
+          },
+          0
+        );
+      }
       tl.fromTo(
         "[data-process-line]",
         { scaleX: 0 },
@@ -92,6 +107,22 @@ export function ProcessSection() {
           >
             <div data-process-line className="h-full w-full bg-cobalt" />
           </div>
+          <svg
+            aria-hidden="true"
+            data-process-pointer
+            viewBox="100 0 100 142"
+            className="absolute -top-[15px] left-0 z-10 hidden h-8 w-auto text-cobalt motion-reduce:hidden xl:block"
+          >
+            <path
+              fill="currentColor"
+              fillOpacity={0.55}
+              d="M108.617 6.10988C114.857 -1.20431 125.845 -2.07488 133.159 4.16541L192.004 54.37C199.318 60.6102 200.188 71.5983 193.948 78.9125C187.708 86.2267 176.72 87.0972 169.406 80.857L110.561 30.6524C103.247 24.4121 102.377 13.4241 108.617 6.10988Z"
+            />
+            <path
+              fill="currentColor"
+              d="M113.879 136.664C107.136 129.811 107.226 118.788 114.08 112.046L170.383 56.6557C177.236 49.913 188.259 50.0031 195.001 56.8569C201.744 63.7107 201.654 74.7328 194.8 81.4755L138.497 136.866C131.644 143.608 120.621 143.518 113.879 136.664Z"
+            />
+          </svg>
 
           <ol
             data-process-steps

@@ -1,3 +1,5 @@
+import { ChevronMorph } from "@/components/motion/chevron-morph";
+import { LOGO, SCATTER } from "@/lib/chevron-poses";
 import { entryStates } from "@/lib/services";
 
 /**
@@ -10,7 +12,13 @@ export function WhereWeEnter() {
       aria-labelledby="enter-heading"
       className="overflow-hidden bg-paper py-24 text-ink md:py-28"
     >
-      <div className="shell grid gap-10 md:grid-cols-12">
+      <div className="shell relative grid gap-10 md:grid-cols-12">
+        <ChevronMorph
+          poses={[SCATTER, LOGO]}
+          start="top 90%"
+          end="top 25%"
+          className="absolute top-0 right-[clamp(1.25rem,4vw,4rem)] hidden aspect-[200/142] h-28 md:block lg:h-40"
+        />
         <h2
           id="enter-heading"
           data-scroll="line"

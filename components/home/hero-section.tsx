@@ -118,12 +118,24 @@ export function HeroSection() {
           invalidateOnRefresh: true,
         },
       });
-      tl.to("[data-bracket]", { x: 0, duration: 0.22 }, 0.02)
-        .to(win, { clipPath: open, duration: 0.2 }, 0.06)
-        .to("[data-shot-name]:nth-child(1)", { opacity: 1, y: 0, duration: 0.06 }, 0.2);
+      // The brackets part first; the window opens behind them only once
+      // they are well clear, from a thin line out to its full size.
+      tl.to("[data-bracket]", { x: 0, duration: 0.2, ease: "power3.inOut" }, 0.02)
+        .fromTo(
+          win,
+          { clipPath: closed },
+          { clipPath: "inset(49.5% 6% 49.5% 6% round 14px)", duration: 0.05, ease: "power2.out", immediateRender: false },
+          0.17
+        )
+        .to(win, { clipPath: open, duration: 0.12, ease: "expo.out" }, 0.22)
+        .from(win.querySelectorAll("[data-shot]:first-child img"), { scale: 1.25, duration: 0.2, ease: "power2.out" }, 0.22)
+        .to("[data-shot-name]:nth-child(1)", { opacity: 1, y: 0, duration: 0.06 }, 0.3);
       SHOW.slice(1).forEach((_, k) => {
-        const at = 0.38 + k * 0.28;
-        tl.to(`[data-shot]:nth-child(${k + 2})`, { yPercent: 0, duration: 0.18 }, at)
+        const at = 0.44 + k * 0.26;
+        // The brackets pinch in and spring back as each project changes.
+        tl.to("[data-bracket]", { x: (i: number) => (i === 0 ? 18 : -18), duration: 0.05, ease: "power2.in" }, at - 0.02)
+          .to("[data-bracket]", { x: 0, duration: 0.09, ease: "back.out(2.5)" }, at + 0.03)
+          .to(`[data-shot]:nth-child(${k + 2})`, { yPercent: 0, duration: 0.18 }, at)
           .to(`[data-shot]:nth-child(${k + 1}) img`, { scale: 0.92, opacity: 0.35, duration: 0.18 }, at)
           .to(`[data-shot-name]:nth-child(${k + 1})`, { opacity: 0, y: -12, duration: 0.06 }, at)
           .to(`[data-shot-name]:nth-child(${k + 2})`, { opacity: 1, y: 0, duration: 0.06 }, at + 0.1);

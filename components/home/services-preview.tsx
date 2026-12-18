@@ -1,3 +1,5 @@
+import { ChevronMorph } from "@/components/motion/chevron-morph";
+import { FORWARD, LOGO } from "@/lib/chevron-poses";
 import Link from "next/link";
 import { services } from "@/lib/services";
 
@@ -28,7 +30,16 @@ export function ServicesPreview() {
           </div>
         </div>
 
-        <ul data-reveal="flip" className="md:col-span-8">
+        <div className="relative md:col-span-8">
+        <ChevronMorph
+          poses={[LOGO, FORWARD]}
+          trigger="[data-services-list]"
+          start="top 70%"
+          end="bottom 55%"
+          travel
+          className="absolute top-6 -left-16 hidden aspect-[200/142] h-10 md:block"
+        />
+        <ul data-reveal="flip" data-services-list>
           {services.map((service) => (
             <li key={service.slug} className="isolate border-t border-ink/15 last:border-b">
               <Link
@@ -54,6 +65,7 @@ export function ServicesPreview() {
             </li>
           ))}
         </ul>
+        </div>
       </div>
     </section>
   );
