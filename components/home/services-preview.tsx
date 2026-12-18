@@ -13,9 +13,10 @@ export function ServicesPreview() {
     >
       <div className="shell grid gap-12 md:grid-cols-12">
         <div className="md:col-span-4">
+          <div className="md:sticky md:top-28">
           <h2
             id="services-heading"
-            className="display-crop font-display text-[clamp(2.25rem,4.6vw,4.5rem)] font-bold uppercase md:sticky md:top-28"
+            className="display-crop font-display text-[clamp(2.25rem,4.6vw,4.5rem)] font-bold uppercase"
           >
             Five ways we help.
           </h2>
@@ -23,6 +24,7 @@ export function ServicesPreview() {
             Pick the one closest to what you need, or keep the same team from
             discovery through maintenance.
           </p>
+          </div>
         </div>
 
         <ul className="md:col-span-8">

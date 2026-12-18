@@ -76,8 +76,8 @@ export function HeroSection() {
           className="absolute inset-0 h-full w-full object-cover object-[60%_40%] motion-reduce:hidden"
           src={heroVideo}
         />
-        <div className="absolute inset-0 bg-ink/25" />
-        <div className="absolute inset-x-0 bottom-0 h-2/3 bg-gradient-to-t from-ink to-transparent md:inset-y-0 md:left-0 md:h-auto md:w-1/2 md:bg-gradient-to-r" />
+        <div className="absolute inset-0 bg-ink/35" />
+        <div className="absolute inset-x-0 bottom-0 h-2/3 bg-gradient-to-t from-ink to-transparent md:inset-y-0 md:left-0 md:h-auto md:w-3/4 md:bg-gradient-to-r md:from-ink md:via-ink/70" />
       </div>
 
       <div className="shell flex flex-1 flex-col justify-end pt-28 pb-10 md:pb-14">

@@ -11,7 +11,7 @@ export function DeliverySection() {
   if (!study) return null;
 
   return (
-    <section aria-labelledby="delivery-heading" className="bg-navy text-paper">
+    <section aria-labelledby="delivery-heading" className="bg-ink text-paper">
       <Link
         href={`/work/${study.slug}`}
         tabIndex={-1}

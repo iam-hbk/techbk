@@ -16,11 +16,11 @@ export function SelectedWork() {
         <div className="grid gap-6 md:grid-cols-12 md:items-end">
           <h2
             id="work-heading"
-            className="display-crop font-display text-[clamp(2.25rem,5vw,4.75rem)] font-bold uppercase md:col-span-7"
+            className="display-crop font-display text-[clamp(2.25rem,5vw,4.75rem)] font-bold uppercase md:col-span-8"
           >
             Work our clients use.
           </h2>
-          <p className="max-w-[44ch] text-lg leading-relaxed text-paper/70 md:col-span-5">
+          <p className="max-w-[44ch] text-lg leading-relaxed text-paper/70 md:col-span-4">
             {caseStudies.length} projects, each published with the client’s
             approval.
           </p>

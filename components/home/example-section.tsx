@@ -18,9 +18,9 @@ export function ExampleSection() {
       <div className="shell">
         <h2
           id="example-heading"
-          className="display-crop max-w-[18ch] font-display text-[clamp(2.25rem,5vw,4.75rem)] font-bold uppercase text-balance"
+          className="display-crop max-w-[20ch] font-display text-[clamp(2.25rem,5vw,4.75rem)] font-bold uppercase text-balance"
         >
-          From bank transfers to check-in at the gate.
+          From bank transfers to check‑in at the gate.
         </h2>
 
         <div className="mt-14 grid gap-10 md:mt-20 md:grid-cols-12 md:gap-12">
