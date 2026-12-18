@@ -65,10 +65,10 @@ export function SelectedWork() {
         if (img) {
           gsap.fromTo(
             img,
-            { scale: 1.25, xPercent: -6 },
+            { scale: 1.12, xPercent: -3 },
             {
-              scale: 1.05,
-              xPercent: 6,
+              scale: 1.02,
+              xPercent: 3,
               ease: "none",
               scrollTrigger: {
                 trigger: card,
