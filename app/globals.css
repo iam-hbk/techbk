@@ -139,6 +139,10 @@
   }
   html {
     @apply font-sans;
+    overflow-x: clip;
+  }
+  body {
+    overflow-x: clip;
   }
   ::selection {
     background: var(--cobalt);
@@ -147,15 +151,7 @@
 }
 
 @layer utilities {
-  /* Technical label: small uppercase mono */
-  .label-tech {
-    font-family: var(--font-mono);
-    font-size: 0.6875rem;
-    letter-spacing: 0.14em;
-    text-transform: uppercase;
-    font-weight: 500;
-  }
-  /* Cropped display headline */
+  /* Poster-scale display type (Urbanist, brand uppercase) */
   .display-crop {
     line-height: 0.92;
     letter-spacing: -0.02em;
@@ -163,8 +159,18 @@
   .text-balance {
     text-wrap: balance;
   }
+  .text-pretty {
+    text-wrap: pretty;
+  }
   .tabular {
     font-variant-numeric: tabular-nums;
+  }
+  /* Shared page gutter */
+  .shell {
+    margin-inline: auto;
+    width: 100%;
+    max-width: 1600px;
+    padding-inline: clamp(1.25rem, 4vw, 4rem);
   }
 }
 
@@ -173,23 +179,6 @@
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;
-  }
-}
-
-@media (prefers-reduced-motion: reduce) and (min-width: 1024px) {
-  .climax-sequence {
-    display: none;
-  }
-  .climax-burst-circle {
-    transform: scale(1.45);
-  }
-  .climax-final {
-    opacity: 1 !important;
-    transform: none !important;
-  }
-  .climax-final [data-climax-particles] {
-    opacity: 0.32 !important;
-    transform: none !important;
   }
 }
 

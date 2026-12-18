@@ -1,24 +1,24 @@
 export function PageHeader({
-  label,
   title,
   description,
+  children,
 }: {
-  label: string;
   title: string;
   description?: string;
+  children?: React.ReactNode;
 }) {
   return (
-    <div className="border-b border-border bg-paper pt-14 text-ink">
-      <div className="mx-auto max-w-[1600px] px-4 pt-16 pb-12 sm:px-6 lg:px-10 lg:pt-24 lg:pb-16">
-        <p className="label-tech text-cobalt">{label}</p>
-        <h1 className="display-crop mt-4 max-w-5xl font-display text-5xl font-bold uppercase tracking-tight sm:text-6xl lg:text-7xl">
+    <div className="bg-paper text-ink">
+      <div className="shell pt-36 pb-14 md:pt-44 md:pb-20">
+        <h1 className="display-crop max-w-[16ch] font-display text-[clamp(2.75rem,7vw,7rem)] font-bold uppercase text-balance">
           {title}
         </h1>
         {description ? (
-          <p className="mt-6 max-w-xl text-lg leading-relaxed text-ink/70">
+          <p className="mt-8 max-w-[52ch] text-lg leading-relaxed text-ink/75 text-pretty md:text-xl">
             {description}
           </p>
         ) : null}
+        {children ? <div className="mt-8">{children}</div> : null}
       </div>
     </div>
   );

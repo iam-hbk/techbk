@@ -46,12 +46,11 @@ export default function TermsPage() {
   return (
     <>
       <PageHeader
-        label="Terms"
         title="Terms of use."
         description="Last updated: July 2026."
       />
       <div className="bg-paper text-ink">
-        <div className="mx-auto max-w-3xl px-4 py-16 sm:px-6 lg:px-10 lg:py-24">
+        <div className="shell pb-24 [&>section]:max-w-3xl">
           {sections.map((s) => (
             <section key={s.title} aria-labelledby={`t-${s.title}`} className="mb-12">
               <h2

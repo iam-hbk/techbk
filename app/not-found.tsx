@@ -4,9 +4,9 @@ import { site } from "@/lib/site";
 
 export default function NotFound() {
   return (
-    <div className="flex min-h-svh flex-col justify-end bg-ink pt-14 text-paper">
-      <div className="mx-auto w-full max-w-[1600px] px-4 pb-16 sm:px-6 lg:px-10">
-        <p className="label-tech text-cobalt">404</p>
+    <div className="flex min-h-svh flex-col justify-end bg-ink pt-16 text-paper">
+      <div className="shell pb-16">
+        <p className="text-lg font-semibold text-cobalt">404</p>
         <h1 className="display-crop mt-4 font-display text-[16vw] font-bold uppercase tracking-tight sm:text-[10vw]">
           Page not found.
         </h1>

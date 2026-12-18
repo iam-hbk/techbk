@@ -16,9 +16,9 @@ export default function Error({
   }, [error]);
 
   return (
-    <div className="flex min-h-svh flex-col justify-end bg-ink pt-14 text-paper">
-      <div className="mx-auto w-full max-w-[1600px] px-4 pb-16 sm:px-6 lg:px-10">
-        <p className="label-tech text-cobalt">Error</p>
+    <div className="flex min-h-svh flex-col justify-end bg-ink pt-16 text-paper">
+      <div className="shell pb-16">
+        <p className="text-lg font-semibold text-cobalt">Error</p>
         <h1 className="display-crop mt-4 font-display text-[13vw] font-bold uppercase tracking-tight sm:text-[8vw]">
           Something broke.
         </h1>

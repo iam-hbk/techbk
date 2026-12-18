@@ -4,7 +4,6 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { IconArrowUpRight } from "@tabler/icons-react";
 import { Button } from "@/components/ui/button";
-import { Separator } from "@/components/ui/separator";
 import { caseStudies, getAdjacentCaseStudy, getCaseStudy } from "@/lib/work";
 import { site } from "@/lib/site";
 
@@ -64,43 +63,44 @@ export default async function CaseStudyPage({
       />
 
       {/* Header */}
-      <header className="border-b border-ink/15 pt-14">
-        <div className="mx-auto max-w-[1600px] px-4 pt-16 pb-12 sm:px-6 lg:px-10 lg:pt-24 lg:pb-16">
-          <nav aria-label="Breadcrumb">
-            <Link
-              href="/work"
-              className="label-tech text-ink/60 outline-offset-4 transition-colors hover:text-cobalt"
-            >
-              ← All work
-            </Link>
-          </nav>
-          <p className="label-tech mt-8 text-cobalt">{study.industry}</p>
-          <h1 className="display-crop mt-4 max-w-5xl font-display text-5xl font-bold uppercase tracking-tight sm:text-6xl lg:text-7xl">
-            {study.name}
-          </h1>
-          <p className="mt-6 max-w-2xl text-lg leading-relaxed text-ink/75">
-            {study.summary}
-          </p>
-          <div className="mt-8 flex flex-wrap items-center gap-3">
-            <Button asChild>
-              <a href={study.url} target="_blank" rel="noopener noreferrer">
-                Visit {study.urlLabel}
-                <IconArrowUpRight data-icon="inline-end" />
-              </a>
-            </Button>
-            <Button asChild variant="outline">
-              <a href={site.emailHref}>
-                Email us
-                <IconArrowUpRight data-icon="inline-end" />
-              </a>
-            </Button>
+      <header className="shell pt-32 pb-12 md:pt-40 md:pb-16">
+        <nav aria-label="Breadcrumb">
+          <Link
+            href="/work"
+            className="inline-flex min-h-11 items-center text-base font-semibold text-ink/60 outline-offset-4 transition-colors hover:text-cobalt"
+          >
+            ← All work
+          </Link>
+        </nav>
+        <div className="mt-6 grid gap-8 md:grid-cols-12 md:items-end md:gap-10">
+          <div className="md:col-span-8">
+            <h1 className="display-crop font-display text-[clamp(2.75rem,6.5vw,6.5rem)] font-bold uppercase text-balance">
+              {study.name}
+            </h1>
+            <p className="mt-4 text-lg text-ink/60">{study.industry}</p>
+          </div>
+          <div className="md:col-span-4">
+            <p className="text-lg leading-relaxed text-ink/80 text-pretty">
+              {study.summary}
+            </p>
+            <div className="mt-6 flex flex-wrap items-center gap-3">
+              <Button asChild>
+                <a href={study.url} target="_blank" rel="noopener noreferrer">
+                  Visit {study.urlLabel}
+                  <IconArrowUpRight data-icon="inline-end" />
+                </a>
+              </Button>
+              <Button asChild variant="outline" className="border-ink/20">
+                <a href={site.emailHref}>Email us</a>
+              </Button>
+            </div>
           </div>
         </div>
       </header>
 
-      {/* Hero image */}
-      <div className="mx-auto max-w-[1600px] px-4 pt-12 sm:px-6 lg:px-10">
-        <div className="overflow-hidden border border-ink/15">
+      {/* Lead image */}
+      <figure className="shell">
+        <div className="overflow-hidden rounded-sm bg-ink">
           <Image
             src={study.image}
             alt={study.imageAlt}
@@ -111,56 +111,22 @@ export default async function CaseStudyPage({
             sizes="(min-width: 1600px) 1520px, 100vw"
           />
         </div>
-        <p className="label-tech mt-3 text-ink/50">
-          Project link: {study.urlLabel}
-        </p>
-      </div>
+        <figcaption className="mt-3 text-sm text-ink/60">
+          {study.urlLabel}
+        </figcaption>
+      </figure>
 
       {/* Body */}
-      <div className="mx-auto grid max-w-[1600px] gap-12 px-4 py-16 sm:px-6 lg:grid-cols-[minmax(0,4fr)_minmax(0,8fr)] lg:gap-20 lg:px-10 lg:py-24">
-        <aside className="flex flex-col gap-10 lg:sticky lg:top-24 lg:self-start">
-          <div>
-            <h2 className="label-tech text-cobalt">TecHBK scope</h2>
-            <ul className="mt-4 flex flex-col gap-2">
-              {study.scope.map((s) => (
-                <li key={s} className="text-base text-ink/85">
-                  {s}
-                </li>
-              ))}
-            </ul>
-          </div>
-          {study.technology ? (
-            <div>
-              <h2 className="label-tech text-cobalt">Technology</h2>
-              <ul className="mt-4 flex flex-wrap gap-2">
-                {study.technology.map((t) => (
-                  <li
-                    key={t}
-                    className="label-tech border border-ink/20 px-2.5 py-1.5 text-ink/75"
-                  >
-                    {t}
-                  </li>
-                ))}
-              </ul>
-            </div>
-          ) : null}
-          <div>
-            <h2 className="label-tech text-cobalt">Relationship</h2>
-            <p className="mt-4 max-w-xs text-base leading-relaxed text-ink/75">
-              {study.maintenance}
-            </p>
-          </div>
-        </aside>
-
-        <div className="flex max-w-3xl flex-col gap-14">
+      <div className="shell grid gap-14 py-20 md:grid-cols-12 md:gap-10 md:py-28">
+        <div className="flex flex-col gap-16 md:col-span-7">
           <section aria-labelledby="cs-context">
             <h2
               id="cs-context"
-              className="font-display text-2xl font-bold uppercase tracking-tight sm:text-3xl"
+              className="display-crop font-display text-[clamp(1.75rem,3vw,2.75rem)] font-bold uppercase"
             >
               The organisation
             </h2>
-            <p className="mt-4 text-base leading-relaxed text-ink/80">
+            <p className="mt-5 max-w-[62ch] text-lg leading-relaxed text-ink/80 text-pretty">
               {study.context}
             </p>
           </section>
@@ -168,19 +134,19 @@ export default async function CaseStudyPage({
           <section aria-labelledby="cs-features">
             <h2
               id="cs-features"
-              className="font-display text-2xl font-bold uppercase tracking-tight sm:text-3xl"
+              className="display-crop font-display text-[clamp(1.75rem,3vw,2.75rem)] font-bold uppercase"
             >
               What it does
             </h2>
-            <ul className="mt-6 flex flex-col gap-3">
+            <ul className="mt-6 flex max-w-[62ch] flex-col">
               {study.features.map((f) => (
                 <li
                   key={f}
-                  className="flex items-baseline gap-3 text-base text-ink/85"
+                  className="flex items-baseline gap-3 border-b border-ink/10 py-3.5 text-lg leading-relaxed text-ink/85"
                 >
                   <span
                     aria-hidden="true"
-                    className="inline-block size-1.5 shrink-0 translate-y-[-2px] bg-cobalt"
+                    className="inline-block size-1.5 shrink-0 -translate-y-0.5 bg-cobalt"
                   />
                   {f}
                 </li>
@@ -188,41 +154,91 @@ export default async function CaseStudyPage({
             </ul>
           </section>
         </div>
-      </div>
 
-      <Separator />
+        <aside className="flex flex-col gap-10 md:sticky md:top-28 md:col-span-4 md:col-start-9 md:self-start">
+          <div>
+            <h2 className="font-display text-xl font-bold">TecHBK scope</h2>
+            <ul className="mt-3 flex flex-col gap-1.5">
+              {study.scope.map((s) => (
+                <li key={s} className="text-lg text-ink/80">
+                  {s}
+                </li>
+              ))}
+            </ul>
+          </div>
+          {study.technology ? (
+            <div>
+              <h2 className="font-display text-xl font-bold">Technology</h2>
+              <p className="mt-3 font-mono text-[0.9375rem] leading-relaxed text-ink/75">
+                {study.technology.join(", ")}
+              </p>
+            </div>
+          ) : null}
+          <div>
+            <h2 className="font-display text-xl font-bold">Relationship</h2>
+            <p className="mt-3 text-lg leading-relaxed text-ink/80">
+              {study.maintenance}
+            </p>
+          </div>
+        </aside>
+      </div>
 
       {/* Next project */}
       {next ? (
-        <section
-          aria-labelledby="next-project"
-          className="mx-auto max-w-[1600px] px-4 py-16 sm:px-6 lg:px-10 lg:py-24"
-        >
-          <p className="label-tech text-cobalt">Next project</p>
-          <h2
-            id="next-project"
-            className="display-crop mt-4 font-display text-4xl font-bold uppercase tracking-tight sm:text-5xl"
-          >
+        <section aria-labelledby="next-project" className="bg-ink text-paper">
+          <div className="shell grid gap-8 py-20 md:grid-cols-12 md:items-center md:gap-10 md:py-28">
+            <div className="md:col-span-6">
+              <p className="text-base font-semibold text-structure">Next project</p>
+              <h2
+                id="next-project"
+                className="display-crop mt-4 font-display text-[clamp(2.25rem,5vw,4.5rem)] font-bold uppercase"
+              >
+                <Link
+                  href={`/work/${next.slug}`}
+                  className="outline-offset-4 transition-colors hover:text-structure"
+                >
+                  {next.name}
+                </Link>
+              </h2>
+              <p className="mt-5 max-w-[48ch] text-lg leading-relaxed text-paper/75 text-pretty">
+                {next.summary}
+              </p>
+              <div className="mt-8 flex flex-wrap gap-3">
+                <Button
+                  asChild
+                  size="lg"
+                  className="bg-cobalt text-white hover:bg-paper hover:text-ink"
+                >
+                  <Link href={`/work/${next.slug}`}>Read the case study</Link>
+                </Button>
+                <Button
+                  asChild
+                  size="lg"
+                  variant="outline"
+                  className="border-white/30 bg-transparent text-paper hover:bg-white/10 hover:text-paper"
+                >
+                  <a href={site.emailHref}>
+                    Email TecHBK
+                    <IconArrowUpRight data-icon="inline-end" />
+                  </a>
+                </Button>
+              </div>
+            </div>
             <Link
               href={`/work/${next.slug}`}
-              className="outline-offset-4 transition-colors hover:text-cobalt"
+              tabIndex={-1}
+              aria-hidden="true"
+              className="block overflow-hidden rounded-sm md:col-span-6"
             >
-              {next.name}
+              <Image
+                src={next.image}
+                alt=""
+                width={1440}
+                height={900}
+                sizes="(min-width: 768px) 48vw, 100vw"
+                className="aspect-[16/10] w-full object-cover object-top"
+              />
             </Link>
-          </h2>
-          <p className="mt-4 max-w-xl text-base leading-relaxed text-ink/75">
-            {next.summary}
-          </p>
-          <div className="mt-8 flex flex-wrap gap-3">
-            <Button asChild variant="outline">
-              <Link href={`/work/${next.slug}`}>Read the case study</Link>
-            </Button>
-            <Button asChild>
-              <a href={site.emailHref}>
-                Email TecHBK
-                <IconArrowUpRight data-icon="inline-end" />
-              </a>
-            </Button>
           </div>
         </section>
       ) : null}

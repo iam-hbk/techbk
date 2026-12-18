@@ -31,8 +31,8 @@ pnpm build
 - `app/` — routes: `/`, `/services`, `/work`, `/work/[slug]`, `/about`,
   `/contact`, `/privacy`, `/terms`, plus `not-found`, `error`, `sitemap`,
   `robots`, `opengraph-image`
-- `components/home/` — homepage scenes (loader, hero, where-we-enter,
-  process timeline, climax, final CTA)
+- `components/home/` — homepage sections (opening, IFCM example, Orah
+  delivery, where we start, services, work index, process, founder)
 - `components/ui/` — shadcn/ui primitives (add via `pnpm dlx shadcn add`)
 - `lib/` — content data: `site.ts`, `services.ts`, `process.ts`, `work.ts`
 - `hooks/use-gsap.ts` — scoped GSAP setup with cleanup + reduced-motion guard

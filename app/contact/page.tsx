@@ -1,6 +1,5 @@
 import type { Metadata } from "next";
 import { IconBrandWhatsapp, IconMail } from "@tabler/icons-react";
-import { Separator } from "@/components/ui/separator";
 import { PageHeader } from "@/components/page-header";
 import { ContactForm } from "@/components/contact-form";
 import { site } from "@/lib/site";
@@ -16,23 +15,22 @@ export default function ContactPage() {
   return (
     <>
       <PageHeader
-        label="Contact"
         title="Tell us what needs work."
         description="Tell us what you are planning or what is not working. We reply by email and help you find a sensible starting point."
       />
 
       <div className="bg-paper text-ink">
-        <div className="mx-auto grid max-w-[1600px] gap-16 px-4 py-16 sm:px-6 lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)] lg:gap-24 lg:px-10 lg:py-24">
-          <aside className="flex flex-col gap-10">
+        <div className="shell grid gap-16 border-t border-ink/15 py-16 md:grid-cols-12 md:gap-10 md:py-24">
+          <aside className="flex flex-col gap-12 md:col-span-5">
             <div>
-              <h2 className="label-tech text-cobalt">Direct</h2>
-              <ul className="mt-4 flex flex-col gap-4">
+              <h2 className="font-display text-xl font-bold">Write to us directly</h2>
+              <ul className="mt-4 flex flex-col gap-2">
                 <li>
                   <a
                     href={site.emailHref}
-                    className="inline-flex min-h-11 items-center gap-3 font-display text-xl font-bold tracking-tight outline-offset-4 transition-colors hover:text-cobalt sm:text-2xl"
+                    className="inline-flex min-h-12 items-center gap-3 font-display text-2xl font-bold tracking-tight outline-offset-4 transition-colors hover:text-cobalt sm:text-3xl"
                   >
-                    <IconMail className="size-6 shrink-0" aria-hidden="true" />
+                    <IconMail className="size-7 shrink-0 text-cobalt" aria-hidden="true" />
                     {site.email}
                   </a>
                 </li>
@@ -41,49 +39,34 @@ export default function ContactPage() {
                     href={site.whatsapp}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="inline-flex min-h-11 items-center gap-3 font-display text-xl font-bold tracking-tight outline-offset-4 transition-colors hover:text-cobalt sm:text-2xl"
+                    className="inline-flex min-h-12 items-center gap-3 font-display text-2xl font-bold tracking-tight outline-offset-4 transition-colors hover:text-cobalt sm:text-3xl"
                   >
                     <IconBrandWhatsapp
-                      className="size-6 shrink-0"
+                      className="size-7 shrink-0 text-cobalt"
                       aria-hidden="true"
                     />
                     {site.phone}
                   </a>
                 </li>
               </ul>
+              <p className="mt-6 text-lg leading-relaxed text-ink/75">
+                {site.availability}. We work remotely and on-site in South
+                Africa, the DRC and worldwide.
+              </p>
             </div>
-            <Separator />
             <div>
-              <h2 className="label-tech text-cobalt">Status</h2>
-              <ul className="mt-4 flex flex-col gap-2 text-base text-ink/80">
-                <li>{site.availability}</li>
-                <li>Remote + on-site</li>
-                <li>{site.footprint}</li>
-              </ul>
-            </div>
-            <Separator />
-            <div>
-              <h2 className="label-tech text-cobalt">What happens next</h2>
-              <ol className="mt-4 flex flex-col gap-3 text-base text-ink/80">
-                <li className="flex gap-3">
-                  <span className="label-tech tabular text-cobalt">01</span>
-                  We read your message and reply by email.
-                </li>
-                <li className="flex gap-3">
-                  <span className="label-tech tabular text-cobalt">02</span>
-                  We ask a few questions about the situation.
-                </li>
-                <li className="flex gap-3">
-                  <span className="label-tech tabular text-cobalt">03</span>
-                  We suggest a practical first step.
-                </li>
+              <h2 className="font-display text-xl font-bold">What happens next</h2>
+              <ol className="mt-4 flex list-decimal flex-col gap-2 pl-5 text-lg leading-relaxed text-ink/80 marker:font-semibold marker:text-cobalt">
+                <li>We read your message and reply by email.</li>
+                <li>We ask a few questions about the situation.</li>
+                <li>We suggest a practical first step.</li>
               </ol>
             </div>
           </aside>
 
-          <div>
-            <h2 className="label-tech text-cobalt">Or write it down here</h2>
-            <p className="mt-4 mb-8 max-w-md text-base leading-relaxed text-ink/75">
+          <div className="md:col-span-6 md:col-start-7">
+            <h2 className="font-display text-xl font-bold">Or write it down here</h2>
+            <p className="mt-3 mb-8 max-w-[46ch] text-lg leading-relaxed text-ink/75">
               This form opens your email client with the message pre-filled.
               Nothing is stored on this website.
             </p>

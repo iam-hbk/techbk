@@ -1,62 +1,70 @@
 "use client";
 
 import Image from "next/image";
+import Link from "next/link";
+import { IconArrowUpRight } from "@tabler/icons-react";
 
 import { gsap } from "@/components/lenis-provider";
+import { Button } from "@/components/ui/button";
 import { useGsapScene } from "@/hooks/use-gsap";
+import { site } from "@/lib/site";
 
 const heroVideo =
   "https://d8j0ntlcm91z4.cloudfront.net/user_38xzZboKViGWJOttwIXH07lWA1P/hf_20260405_170732_8a9ccda6-5cff-4628-b164-059c500a2b41.mp4";
 const heroPoster = "/assets/hero-poster.jpg";
 
 /**
- * 01 - HERO. A moving system backdrop sits behind the existing TecHBK
- * message, keeping the ink/cobalt/paper palette and scroll choreography.
+ * Opening. The offer at poster scale on ink, the brand film kept to the
+ * open side so the words sit on clean ground, and the next step beside
+ * the last line.
  */
 export function HeroSection() {
   const ref = useGsapScene<HTMLElement>((_ctx, scope) => {
-    // Scroll-driven exit: secondary words leave the viewport in opposite
-    // directions; "SOFTWARE," remains as the transition anchor.
-    const tl = gsap.timeline({
-      scrollTrigger: {
-        trigger: scope,
-        start: "top top",
-        end: "bottom top",
-        scrub: 0.8,
-      },
-    });
-    tl.to("[data-hero-line='2']", { xPercent: -110, ease: "none" }, 0)
-      .to("[data-hero-line='3']", { xPercent: 110, ease: "none" }, 0)
-      .to("[data-hero-line='1']", { xPercent: -8, ease: "none" }, 0)
-      .to("[data-hero-path]", { strokeDashoffset: 0, ease: "none" }, 0)
-      .to("[data-hero-media]", { scale: 1.08, opacity: 0.68, ease: "none" }, 0)
-      .to("[data-hero-support]", { yPercent: -40, opacity: 0, ease: "none" }, 0);
-
     gsap.from("[data-hero-line]", {
-      yPercent: 18,
+      yPercent: 24,
       opacity: 0,
       duration: 0.9,
       ease: "power3.out",
       stagger: 0.08,
-      delay: 0.25,
+      delay: 0.1,
+    });
+    gsap.from("[data-hero-foot]", {
+      y: 16,
+      opacity: 0,
+      duration: 0.8,
+      ease: "power3.out",
+      delay: 0.45,
+    });
+    gsap.to("[data-hero-media]", {
+      yPercent: 8,
+      ease: "none",
+      scrollTrigger: {
+        trigger: scope,
+        start: "top top",
+        end: "bottom top",
+        scrub: 0.6,
+      },
     });
   });
 
   return (
     <section
       ref={ref}
-      data-hero
       aria-labelledby="hero-heading"
-      className="relative flex min-h-[92svh] flex-col justify-end overflow-hidden bg-ink pt-14 text-paper md:min-h-svh"
+      className="relative isolate flex min-h-[100svh] flex-col overflow-hidden bg-ink text-paper"
     >
-      <div data-hero-media aria-hidden="true" className="absolute inset-0">
+      <div
+        data-hero-media
+        aria-hidden="true"
+        className="absolute inset-x-0 top-0 -z-10 h-[62svh] md:inset-y-0 md:left-[34%] md:h-auto"
+      >
         <Image
           src={heroPoster}
           alt=""
           fill
           priority
-          sizes="100vw"
-          className="translate-x-[3%] scale-[1.08] object-cover opacity-85 saturate-100"
+          sizes="(min-width: 768px) 66vw, 100vw"
+          className="object-cover object-[60%_40%]"
         />
         <video
           autoPlay
@@ -65,71 +73,58 @@ export function HeroSection() {
           playsInline
           preload="metadata"
           poster={heroPoster}
-          className="absolute inset-0 h-full w-full translate-x-[3%] scale-[1.08] object-cover opacity-85 saturate-100 motion-reduce:hidden"
+          className="absolute inset-0 h-full w-full object-cover object-[60%_40%] motion-reduce:hidden"
           src={heroVideo}
         />
-        <div className="absolute inset-0 bg-ink/35" />
-        <div className="absolute inset-0 bg-[radial-gradient(circle_at_70%_18%,rgba(40,85,245,0.26),transparent_38%),linear-gradient(180deg,rgba(8,11,18,0.06),rgba(8,11,18,0.58))]" />
-        <div className="absolute inset-x-0 bottom-0 h-1/3 bg-gradient-to-t from-ink/70 to-transparent" />
-      </div>{/* System line: underline -> decision bend -> exit path (desktop) */}
-      <svg
-        aria-hidden="true"
-        className="pointer-events-none absolute inset-0 z-10 hidden h-full w-full md:block"
-        viewBox="0 0 1000 600"
-        preserveAspectRatio="none"
-      >
-        <path
-          data-hero-path
-          d="M40,470 L620,470 L780,560 L780,620"
-          fill="none"
-          stroke="var(--cobalt)"
-          strokeWidth="2"
-          vectorEffect="non-scaling-stroke"
-          pathLength={100}
-          strokeDasharray={100}
-          strokeDashoffset={42}
-        />
-      </svg>
+        <div className="absolute inset-0 bg-ink/25" />
+        <div className="absolute inset-x-0 bottom-0 h-2/3 bg-gradient-to-t from-ink to-transparent md:inset-y-0 md:left-0 md:h-auto md:w-1/2 md:bg-gradient-to-r" />
+      </div>
 
-      <div className="relative z-10 mx-auto w-full max-w-[1600px] px-4 pb-10 sm:px-6 sm:pb-14 lg:px-10">
+      <div className="shell flex flex-1 flex-col justify-end pt-28 pb-10 md:pb-14">
         <h1
           id="hero-heading"
-          className="display-crop font-display font-bold uppercase text-paper drop-shadow-[0_1rem_2.5rem_rgba(0,0,0,0.32)]"
+          className="display-crop font-display text-[clamp(2.6rem,9.6vw,4rem)] font-bold uppercase md:text-[clamp(4rem,6.1vw,7.25rem)]"
         >
-          <span
-            data-hero-line="1"
-            className="block text-4xl sm:text-6xl lg:text-7xl xl:text-8xl"
-          >
+          <span data-hero-line className="block">
             Software,
           </span>
-          {/* Mobile system line: a simple underline for the anchor word */}
-          <span
-            aria-hidden="true"
-            className="mt-4 block h-0.5 w-2/3 bg-cobalt md:hidden"
-          />
-          <span
-            data-hero-line="2"
-            className="block text-2xl text-structure lg:text-3xl xl:text-4xl"
-          >
+          <span data-hero-line className="block text-structure">
             built for the way
           </span>
-          <span
-            data-hero-line="3"
-            className="block text-2xl text-structure lg:text-3xl xl:text-4xl"
-          >
+          <span data-hero-line className="block text-structure">
             your organisation works.
           </span>
         </h1>
 
         <div
-          data-hero-support
-          className="mt-10 border-t border-white/15 pt-8"
+          data-hero-foot
+          className="mt-10 grid gap-8 md:mt-14 md:grid-cols-[minmax(0,1fr)_auto] md:items-end"
         >
-          <p className="max-w-md text-base leading-relaxed text-paper/85 sm:text-lg">
+          <p className="max-w-[38ch] text-lg leading-relaxed text-paper/85 md:text-xl">
             We design, build and maintain websites, platforms and internal
             tools. Based in South Africa and the DRC, we work with clients
             wherever they are.
           </p>
+          <div className="flex flex-wrap items-center gap-3">
+            <Button
+              asChild
+              size="lg"
+              className="bg-cobalt text-white hover:bg-paper hover:text-ink"
+            >
+              <a href={site.emailHref}>
+                Email us
+                <IconArrowUpRight data-icon="inline-end" />
+              </a>
+            </Button>
+            <Button
+              asChild
+              size="lg"
+              variant="outline"
+              className="border-white/30 bg-transparent text-paper hover:bg-white/10 hover:text-paper"
+            >
+              <Link href="/work">See our work</Link>
+            </Button>
+          </div>
         </div>
       </div>
     </section>

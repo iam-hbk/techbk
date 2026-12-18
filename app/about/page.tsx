@@ -32,36 +32,27 @@ export default function AboutPage() {
   return (
     <>
       <PageHeader
-        label="About"
         title="Founder-led and close to the work."
         description="TecHBK is a software development consultancy led by Heritier Kaumbu. We work with organisations in South Africa, the DRC and elsewhere on new and existing software."
       />
 
-      <section
-        aria-labelledby="what-we-do"
-        className="bg-paper text-ink"
-      >
-        <div className="mx-auto grid max-w-[1600px] gap-12 px-4 py-16 sm:px-6 lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)] lg:gap-20 lg:px-10 lg:py-24">
+      <section aria-labelledby="what-we-do" className="bg-paper text-ink">
+        <div className="shell grid gap-12 border-t border-ink/15 py-20 md:grid-cols-12 md:gap-10 md:py-28">
           <h2
             id="what-we-do"
-            className="display-crop font-display text-3xl font-bold uppercase tracking-tight sm:text-4xl"
+            className="display-crop font-display text-[clamp(2rem,4vw,3.75rem)] font-bold uppercase md:col-span-5"
           >
             How we work with clients
           </h2>
-          <ul className="flex flex-col gap-10">
-            {workingPrinciples.map((p, i) => (
-              <li key={p.title} className="grid gap-2 sm:grid-cols-[3rem_1fr]">
-                <span className="label-tech tabular text-cobalt">
-                  0{i + 1}
-                </span>
-                <div>
-                  <h3 className="font-display text-xl font-bold tracking-tight">
-                    {p.title}
-                  </h3>
-                  <p className="mt-2 max-w-xl text-base leading-relaxed text-ink/75">
-                    {p.body}
-                  </p>
-                </div>
+          <ul className="grid gap-x-10 gap-y-12 sm:grid-cols-2 md:col-span-7">
+            {workingPrinciples.map((p) => (
+              <li key={p.title}>
+                <h3 className="font-display text-2xl font-bold tracking-tight">
+                  {p.title}
+                </h3>
+                <p className="mt-3 text-lg leading-relaxed text-ink/75 text-pretty">
+                  {p.body}
+                </p>
               </li>
             ))}
           </ul>
