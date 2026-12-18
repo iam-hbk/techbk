@@ -22,6 +22,7 @@ export function ExampleSection() {
         <div className="relative">
         <ChevronMorph
           poses={[LOGO, CHECK]}
+          anchor="CHECK"
           start="top 80%"
           end="top 30%"
           className="absolute top-1/2 right-0 hidden aspect-[200/142] h-28 -translate-y-1/2 md:block lg:h-40"

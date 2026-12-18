@@ -248,3 +248,11 @@
     animation: none;
   }
 }
+
+/* While the travelling chevrons are on (laptop, motion allowed), the
+   sections' own drawings and the opening's brackets only mark the spots. */
+.chev-trail [data-chev-anchor] > svg,
+.chev-trail [data-chev-anchor] > svg *,
+.chev-trail [data-bracket] {
+  visibility: hidden;
+}

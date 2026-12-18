@@ -15,6 +15,7 @@ export function WhereWeEnter() {
       <div className="shell relative grid gap-10 md:grid-cols-12">
         <ChevronMorph
           poses={[SCATTER, LOGO]}
+          anchor="LOGO"
           start="top 90%"
           end="top 25%"
           className="absolute top-0 right-[clamp(1.25rem,4vw,4rem)] hidden aspect-[200/142] h-28 md:block lg:h-40"

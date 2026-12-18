@@ -33,6 +33,7 @@ export function ServicesPreview() {
         <div className="relative md:col-span-8">
         <ChevronMorph
           poses={[LOGO, FORWARD]}
+          anchor="FORWARD"
           trigger="[data-services-list]"
           start="top 70%"
           end="bottom 55%"

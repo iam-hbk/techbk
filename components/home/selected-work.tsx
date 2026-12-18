@@ -157,6 +157,7 @@ export function SelectedWork() {
               <ChevronMorph
                 wide
                 poses={[logoIn, split]}
+          anchor="split"
                 trigger="[data-gallery-stage]"
                 start="top 75%"
                 end="top top"

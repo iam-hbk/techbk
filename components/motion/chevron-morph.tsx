@@ -29,6 +29,8 @@ type Props = {
   travel?: boolean;
   /** Spread the drawing across its box instead of fitting the mark. */
   wide?: boolean;
+  /** Pose name for the travelling chevrons to take on this spot. */
+  anchor?: string;
 };
 
 export function ChevronMorph({
@@ -39,6 +41,7 @@ export function ChevronMorph({
   end = "top 35%",
   travel = false,
   wide = false,
+  anchor,
 }: Props) {
   const last = at(poses[poses.length - 1], 200);
 
@@ -111,7 +114,13 @@ export function ChevronMorph({
   });
 
   return (
-    <div ref={ref} aria-hidden="true" className={cn("pointer-events-none", className)}>
+    <div
+      ref={ref}
+      aria-hidden="true"
+      data-chev-anchor={anchor}
+      data-chev-wide={wide && anchor ? "" : undefined}
+      className={cn("pointer-events-none", className)}
+    >
       <svg
         viewBox="0 0 200 142"
         overflow="visible"

@@ -45,6 +45,7 @@ export function DeliverySection() {
         </h2>
         <ChevronMorph
           poses={[LOGO, RISE]}
+          anchor="RISE"
           start="top 85%"
           end="top 45%"
           className="mt-8 hidden aspect-[200/142] h-14 md:block"
