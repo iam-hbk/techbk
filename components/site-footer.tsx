@@ -141,7 +141,7 @@ export function SiteFooter() {
             </a>
           </nav>
           <p className="text-sm text-structure">
-            © {new Date().getFullYear()} {site.name}. All rights reserved.
+            © {new Date().getFullYear()} {site.name}. Founded by {site.founder.name}. All rights reserved.
           </p>
         </div>
       </div>

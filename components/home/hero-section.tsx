@@ -1,7 +1,5 @@
 "use client";
 
-import { useRef } from "react";
-import Image from "next/image";
 import Link from "next/link";
 import { IconArrowUpRight } from "@tabler/icons-react";
 
@@ -9,12 +7,6 @@ import { gsap } from "@/components/lenis-provider";
 import { Button } from "@/components/ui/button";
 import { useGsapScene } from "@/hooks/use-gsap";
 import { site } from "@/lib/site";
-import { caseStudies } from "@/lib/work";
-
-/** Three projects shown inside the opening's window, none repeated below. */
-const SHOW = ["scent-by-bnice", "amiez-studio", "teach"]
-  .map((slug) => caseStudies.find((c) => c.slug === slug))
-  .filter((c): c is (typeof caseStudies)[number] => Boolean(c));
 
 const LEFT_PATHS = [
   {
@@ -45,7 +37,7 @@ function Bracket({ side }: { side: "left" | "right" }) {
       viewBox={side === "left" ? "0 0 100 142" : "100 0 100 142"}
       fill="none"
       aria-hidden="true"
-      className="h-[36%] w-auto shrink-0 text-cobalt md:h-[72%]"
+      className="h-full w-auto shrink-0 text-cobalt"
     >
       {paths.map((p) => (
         <path key={p.d.slice(0, 12)} d={p.d} fill="currentColor" fillOpacity={p.o} />
@@ -55,119 +47,50 @@ function Bracket({ side }: { side: "left" | "right" }) {
 }
 
 /**
- * Opening. The TecHBK mark is a pair of code brackets. It forms on load;
- * then, as the visitor scrolls, the < and > slide apart and open into a
- * window that shows real client work, one project after another, while
- * the offer stays put. The rest of the page then rises over it.
- *
- * At rest (reduced motion, no script) the brackets stand open around the
- * first project.
+ * Opening. The TecHBK mark, a pair of code brackets, comes together on
+ * load beside the offer. As the visitor starts to scroll, the < and >
+ * ease apart; the same four pieces then travel down the page (see
+ * ChevronTrail). The rest of the page rises over this screen.
  */
 export function HeroSection() {
-  const winRef = useRef<HTMLDivElement>(null);
-
   const ref = useGsapScene<HTMLElement>((_ctx, scope) => {
-    const win = winRef.current;
-    if (!win) return;
-    const meet = () =>
-      win.offsetWidth / 2 + parseFloat(getComputedStyle(win).marginLeft || "0");
-    const closed = "inset(50% 50% 50% 50% round 14px)";
-    const open = "inset(0% 0% 0% 0% round 14px)";
-
     gsap
       .timeline({ delay: 0.45 })
       .from("[data-hero-line]", {
-        yPercent: 110,
-        rotate: 3,
-        duration: 1.2,
-        ease: "expo.out",
-        stagger: 0.11,
+        y: 18,
+        opacity: 0,
+        duration: 1,
+        ease: "power2.out",
+        stagger: 0.08,
       })
       .from(
         "[data-hero-foot] > *",
-        { y: 30, opacity: 0, duration: 1, ease: "expo.out", stagger: 0.1 },
-        0.4
+        { y: 16, opacity: 0, duration: 0.9, ease: "power2.out", stagger: 0.08 },
+        0.3
       );
 
+    gsap.from("[data-bracket]", {
+      xPercent: (i) => (i === 0 ? -140 : 140),
+      opacity: 0,
+      duration: 1.3,
+      ease: "expo.out",
+      delay: 0.55,
+    });
+
     const mm = gsap.matchMedia();
-
-    // Laptop and up: the mark forms, then the first screen of scroll
-    // opens it and steps through the projects.
     mm.add("(min-width: 768px)", () => {
-      gsap.set("[data-bracket='left']", { x: () => meet() });
-      gsap.set("[data-bracket='right']", { x: () => -meet() });
-      gsap.set(win, { clipPath: closed });
-      gsap.set("[data-shot]:not(:first-child)", { yPercent: 102, opacity: 1 });
-      gsap.set("[data-shot-name]", { opacity: 0, y: 12 });
-
-      gsap.from("[data-bracket]", {
-        xPercent: (i) => (i === 0 ? -140 : 140),
-        opacity: 0,
-        duration: 1.3,
-        ease: "expo.out",
-        delay: 0.55,
-      });
-
-      const tl = gsap.timeline({
-        defaults: { ease: "power2.inOut" },
+      // While the screen is held, the brackets part into "<  >".
+      gsap.to("[data-bracket]", {
+        x: (i) => (i === 0 ? -1 : 1) * scope.offsetWidth * 0.06,
+        ease: "power2.inOut",
         scrollTrigger: {
           trigger: scope,
           start: "top top",
-          end: () => `+=${window.innerHeight}`,
+          end: () => `+=${window.innerHeight * 0.5}`,
           scrub: 0.6,
           invalidateOnRefresh: true,
         },
       });
-      // The brackets part first; the window opens behind them only once
-      // they are well clear, from a thin line out to its full size.
-      tl.to("[data-bracket]", { x: 0, duration: 0.2, ease: "power3.inOut" }, 0.02)
-        .fromTo(
-          win,
-          { clipPath: closed },
-          { clipPath: "inset(49.5% 6% 49.5% 6% round 14px)", duration: 0.05, ease: "power2.out", immediateRender: false },
-          0.17
-        )
-        .to(win, { clipPath: open, duration: 0.12, ease: "expo.out" }, 0.22)
-        .from(win.querySelectorAll("[data-shot]:first-child img"), { scale: 1.25, duration: 0.2, ease: "power2.out" }, 0.22)
-        .to("[data-shot-name]:nth-child(1)", { opacity: 1, y: 0, duration: 0.06 }, 0.3);
-      SHOW.slice(1).forEach((_, k) => {
-        const at = 0.44 + k * 0.26;
-        // The brackets pinch in and spring back as each project changes.
-        tl.to("[data-bracket]", { x: (i: number) => (i === 0 ? 18 : -18), duration: 0.05, ease: "power2.in" }, at - 0.02)
-          .to("[data-bracket]", { x: 0, duration: 0.09, ease: "back.out(2.5)" }, at + 0.03)
-          .to(`[data-shot]:nth-child(${k + 2})`, { yPercent: 0, duration: 0.18 }, at)
-          .to(`[data-shot]:nth-child(${k + 1}) img`, { scale: 0.92, opacity: 0.35, duration: 0.18 }, at)
-          .to(`[data-shot-name]:nth-child(${k + 1})`, { opacity: 0, y: -12, duration: 0.06 }, at)
-          .to(`[data-shot-name]:nth-child(${k + 2})`, { opacity: 1, y: 0, duration: 0.06 }, at + 0.1);
-      });
-      tl.to({}, { duration: 0.06 }, 0.94);
-    });
-
-    // Phones: the brackets slide in around the window, then the projects
-    // change on their own every few seconds.
-    mm.add("(max-width: 767px)", () => {
-      gsap.from("[data-bracket]", {
-        xPercent: (i) => (i === 0 ? -160 : 160),
-        opacity: 0,
-        duration: 1.2,
-        ease: "expo.out",
-        delay: 0.5,
-      });
-      gsap.from(win, { clipPath: closed, duration: 1, ease: "expo.out", delay: 0.8 });
-      gsap.set("[data-shot]:not(:first-child)", { yPercent: 102, opacity: 1 });
-      const n = SHOW.length;
-      const loop = gsap.timeline({ repeat: -1, delay: 3 });
-      for (let k = 0; k < n; k++) {
-        const next = (k + 1) % n;
-        const at = k * 3;
-        loop
-          .set("[data-shot]", { zIndex: 0 }, at)
-          .set(`[data-shot]:nth-child(${k + 1})`, { zIndex: 1 }, at)
-          .set(`[data-shot]:nth-child(${next + 1})`, { zIndex: 2, yPercent: 102 }, at)
-          .to(`[data-shot]:nth-child(${next + 1})`, { yPercent: 0, duration: 0.9, ease: "expo.inOut" }, at)
-          .to(`[data-shot-name]:nth-child(${k + 1})`, { opacity: 0, duration: 0.3 }, at)
-          .to(`[data-shot-name]:nth-child(${next + 1})`, { opacity: 1, duration: 0.4 }, at + 0.5);
-      }
     });
   });
 
@@ -175,50 +98,16 @@ export function HeroSection() {
     <section
       ref={ref}
       aria-labelledby="hero-heading"
-      className="relative z-0 bg-ink text-paper md:motion-safe:h-[300svh]"
+      className="relative z-0 bg-ink text-paper md:motion-safe:h-[250svh]"
     >
       <div className="relative flex min-h-[100svh] flex-col overflow-hidden md:sticky md:top-0 md:h-svh">
-        {/* The mark and the work it opens onto */}
         <div
           aria-hidden="true"
-          className="relative mt-20 flex h-[36svh] flex-col items-center justify-center px-4 md:absolute md:top-[10%] md:right-[3%] md:mt-0 md:h-[46%] md:w-[64%] md:px-0"
+          className="relative mt-24 flex h-[24svh] items-center justify-center md:absolute md:top-[14%] md:right-[8%] md:mt-0 md:h-[36%] md:w-[44%]"
         >
-          <div className="flex h-full w-full min-h-0 items-center justify-center">
+          <div className="flex h-full items-center">
             <Bracket side="left" />
-            <div
-              ref={winRef}
-              className="relative mx-[2%] aspect-[16/10] h-[56%] shrink-0 overflow-hidden md:h-[82%] rounded-[14px] bg-navy shadow-[0_40px_90px_-40px_rgba(40,85,245,0.55)]"
-            >
-              {SHOW.map((study, i) => (
-                <div
-                  key={study.slug}
-                  data-shot
-                  className={i === 0 ? "absolute inset-0" : "absolute inset-0 opacity-0"}
-                  style={{ zIndex: i }}
-                >
-                  <Image
-                    src={study.image}
-                    alt=""
-                    fill
-                    priority={i === 0}
-                    sizes="(min-width: 768px) 40vw, 70vw"
-                    className="object-cover object-top"
-                  />
-                </div>
-              ))}
-            </div>
             <Bracket side="right" />
-          </div>
-          <div className="relative mt-3 h-6 w-full text-center text-sm text-paper/70 md:mt-4 md:text-base">
-            {SHOW.map((study, i) => (
-              <p
-                key={study.slug}
-                data-shot-name
-                className={i === 0 ? "absolute inset-x-0 top-0" : "absolute inset-x-0 top-0 opacity-0"}
-              >
-                {study.name}, {study.industry.split(" — ")[0].toLowerCase()}
-              </p>
-            ))}
           </div>
         </div>
 

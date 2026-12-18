@@ -41,90 +41,35 @@ export function MotionRoot() {
           once: true,
         });
 
-        gsap.utils.toArray<HTMLElement>("[data-reveal='words']").forEach((el) => {
-          gsap.from(el.querySelectorAll(".sw-i"), {
-            yPercent: 115,
-            rotate: 4,
-            duration: 1.1,
-            ease: EASE,
-            stagger: 0.06,
-            delay: d(el),
-            scrollTrigger: at(el, "top 90%"),
+        // Text stays quiet: headings, names and lists simply fade up once.
+        gsap.utils
+          .toArray<HTMLElement>(
+            "[data-reveal='words'], [data-reveal='blur'], [data-reveal='chars'], [data-reveal='scatter']"
+          )
+          .forEach((el) => {
+            gsap.from(el, {
+              y: 14,
+              opacity: 0,
+              duration: 0.9,
+              ease: "power2.out",
+              delay: d(el),
+              scrollTrigger: at(el, "top 90%"),
+            });
           });
-        });
 
-        gsap.utils.toArray<HTMLElement>("[data-reveal='blur']").forEach((el) => {
-          gsap.from(el, {
-            filter: "blur(14px)",
-            opacity: 0,
-            scale: 1.04,
-            duration: 1.1,
-            ease: EASE,
-            delay: d(el),
-            scrollTrigger: at(el),
+        gsap.utils
+          .toArray<HTMLElement>("[data-reveal='flip'], [data-scroll='gather']")
+          .forEach((el) => {
+            gsap.from(el.children, {
+              y: 14,
+              opacity: 0,
+              duration: 0.8,
+              ease: "power2.out",
+              stagger: 0.05,
+              delay: d(el),
+              scrollTrigger: at(el, "top 88%"),
+            });
           });
-        });
-
-        gsap.utils.toArray<HTMLElement>("[data-reveal='chars']").forEach((el) => {
-          gsap.from(el.querySelectorAll(".sc"), {
-            yPercent: 100,
-            opacity: 0,
-            duration: 0.8,
-            ease: EASE,
-            stagger: 0.025,
-            delay: d(el),
-            scrollTrigger: at(el, "top 90%"),
-          });
-        });
-
-        // Letters fly in from scattered places and lock into the name.
-        gsap.utils.toArray<HTMLElement>("[data-reveal='scatter']").forEach((el) => {
-          gsap.from(el.querySelectorAll(".sc"), {
-            x: () => gsap.utils.random(-260, 260),
-            y: () => gsap.utils.random(-180, 180),
-            rotate: () => gsap.utils.random(-70, 70),
-            opacity: 0,
-            duration: 1.4,
-            ease: "expo.out",
-            stagger: { each: 0.03, from: "random" },
-            delay: d(el),
-            scrollTrigger: at(el, "top 80%"),
-          });
-        });
-
-        // Rows fold down into place, like a list being opened.
-        gsap.utils.toArray<HTMLElement>("[data-reveal='flip']").forEach((el) => {
-          gsap.from(el.children, {
-            rotateX: -75,
-            transformPerspective: 900,
-            transformOrigin: "50% 0%",
-            opacity: 0,
-            duration: 1,
-            ease: EASE,
-            stagger: 0.09,
-            delay: d(el),
-            scrollTrigger: at(el, "top 80%"),
-          });
-        });
-
-        // Loose items, scattered and tilted, settle into an ordered list
-        // as the visitor scrolls.
-        gsap.utils.toArray<HTMLElement>("[data-scroll='gather']").forEach((el) => {
-          gsap.from(el.children, {
-            x: () => gsap.utils.random(-140, 140),
-            y: () => gsap.utils.random(-90, 90),
-            rotate: () => gsap.utils.random(-9, 9),
-            opacity: 0.35,
-            ease: "none",
-            stagger: 0.02,
-            scrollTrigger: {
-              trigger: el,
-              start: "top 92%",
-              end: "center 55%",
-              scrub: 0.6,
-            },
-          });
-        });
 
         // A check-in scanner line passes down the picture and uncovers it.
         gsap.utils.toArray<HTMLElement>("[data-scroll='scan']").forEach((el) => {
@@ -153,10 +98,10 @@ export function MotionRoot() {
 
         gsap.utils.toArray<HTMLElement>("[data-reveal='up']").forEach((el) => {
           gsap.from(el, {
-            y: 28,
+            y: 16,
             opacity: 0,
             duration: 0.9,
-            ease: EASE,
+            ease: "power2.out",
             delay: d(el),
             scrollTrigger: at(el),
           });
@@ -165,10 +110,9 @@ export function MotionRoot() {
         gsap.utils.toArray<HTMLElement>("[data-reveal='left'], [data-reveal='right']").forEach((el) => {
           const dir = el.dataset.reveal === "left" ? -1 : 1;
           gsap.from(el, {
-            xPercent: dir * 12,
-            x: dir * 40,
+            x: dir * 24,
             opacity: 0,
-            duration: 1.2,
+            duration: 1,
             ease: EASE,
             delay: d(el),
             scrollTrigger: at(el, "top 82%"),
@@ -177,33 +121,13 @@ export function MotionRoot() {
 
         gsap.utils.toArray<HTMLElement>("[data-reveal='stagger']").forEach((el) => {
           gsap.from(el.children, {
-            y: 36,
+            y: 16,
             opacity: 0,
-            duration: 0.9,
-            ease: EASE,
-            stagger: 0.08,
+            duration: 0.8,
+            ease: "power2.out",
+            stagger: 0.06,
             delay: d(el),
             scrollTrigger: at(el),
-          });
-        });
-
-        gsap.utils.toArray<HTMLElement>("[data-scroll='line']").forEach((el) => {
-          el.querySelectorAll<HTMLElement>("[data-line]").forEach((row, i) => {
-            const dir = i % 2 === 0 ? -1 : 1;
-            gsap.fromTo(
-              row,
-              { xPercent: dir * -14 },
-              {
-                xPercent: dir * 6,
-                ease: "none",
-                scrollTrigger: {
-                  trigger: el,
-                  start: "top bottom",
-                  end: "bottom top",
-                  scrub: 0.6,
-                },
-              }
-            );
           });
         });
 

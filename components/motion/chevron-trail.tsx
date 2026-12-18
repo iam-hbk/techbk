@@ -97,6 +97,33 @@ export function ChevronTrail() {
       });
     };
 
+    // What is drawn eases toward where the shape should be, frame by
+    // frame, so a change of target never shows as a jump.
+    let cur: Px[] | null = null;
+    let last = performance.now();
+    const follow = (target: Px[]) => {
+      const now = performance.now();
+      const dt = Math.min((now - last) / 1000, 0.1);
+      last = now;
+      if (!cur) {
+        cur = target.map((c) => ({ ...c }));
+      } else {
+        const k = 1 - Math.exp(-dt * 16);
+        cur = cur.map((c, i) => {
+          const g = target[i];
+          return {
+            x: mix(c.x, g.x, k),
+            y: mix(c.y, g.y, k),
+            a: mix(c.a, g.a, k),
+            l: mix(c.l, g.l, k),
+            t: mix(c.t, g.t, k),
+            o: mix(c.o, g.o, k),
+          };
+        });
+      }
+      draw(cur);
+    };
+
     const tick = () => {
       const left = document.querySelector<HTMLElement>("[data-bracket='left']");
       const right = document.querySelector<HTMLElement>("[data-bracket='right']");
@@ -118,8 +145,11 @@ export function ChevronTrail() {
       let t = 1;
       for (let i = 1; i < stops.length; i++) {
         const r = stops[i].el!.getBoundingClientRect();
-        const settle = vh * 0.45 - r.height / 2;
-        const p = clamp((vh - r.top) / Math.max(vh - settle, 1));
+        // Leave a little before the spot comes into view and land while
+        // it is still in the lower half, so the shape is there first.
+        const from = vh * 1.1;
+        const settle = vh * 0.62 - r.height / 2;
+        const p = clamp((from - r.top) / Math.max(from - settle, 1));
         if (p > 0) {
           j = i;
           t = p;
@@ -129,7 +159,7 @@ export function ChevronTrail() {
       const to = stops[j].place();
       if (!to) return;
       if (j === 0 || t >= 1) {
-        draw(to);
+        follow(to);
         return;
       }
       const from = stops[j - 1].place() ?? to;
@@ -137,19 +167,19 @@ export function ChevronTrail() {
         const a = from[i];
         // Each capsule leaves a beat after the one before it, swings out
         // on a curve and turns over on the way.
-        const local = ease(clamp((t - i * 0.07) / 0.79));
+        const local = ease(clamp((t - i * 0.05) / 0.85));
         const arc = Math.sin(Math.PI * local);
         const dir = i % 2 === 0 ? 1 : -1;
         return {
-          x: mix(a.x, b.x, local) + arc * dir * 60,
-          y: mix(a.y, b.y, local) - arc * 30,
-          a: mix(a.a, b.a, local) + arc * dir * 120,
-          l: mix(a.l, b.l, local) * (1 - 0.35 * arc),
+          x: mix(a.x, b.x, local) + arc * dir * 40,
+          y: mix(a.y, b.y, local) - arc * 20,
+          a: mix(a.a, b.a, local) + arc * dir * 90,
+          l: mix(a.l, b.l, local) * (1 - 0.25 * arc),
           t: mix(a.t, b.t, local),
           o: mix(a.o, b.o, local),
         };
       });
-      draw(caps);
+      follow(caps);
     };
 
     const start = () => {

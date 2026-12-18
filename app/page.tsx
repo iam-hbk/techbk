@@ -6,7 +6,6 @@ import { WhereWeEnter } from "@/components/home/where-we-enter";
 import { ServicesPreview } from "@/components/home/services-preview";
 import { SelectedWork } from "@/components/home/selected-work";
 import { ProcessSection } from "@/components/home/process-section";
-import { FounderSection } from "@/components/home/founder-section";
 
 export default function Home() {
   return (
@@ -21,7 +20,6 @@ export default function Home() {
       <ServicesPreview />
       <SelectedWork />
       <ProcessSection />
-      <FounderSection />
       </div>
     </>
   );
