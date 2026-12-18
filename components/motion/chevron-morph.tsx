@@ -68,7 +68,8 @@ export function ChevronMorph({
     const tl = gsap.timeline({
       defaults: { ease: "power3.inOut", duration: 1 },
       scrollTrigger: {
-        trigger: trigger ?? scope.closest("section") ?? scope,
+        // Resolve here: selectors inside a gsap.context only search the scope.
+        trigger: (trigger && document.querySelector(trigger)) || scope.closest("section") || scope,
         start,
         end,
         scrub: 0.8,
