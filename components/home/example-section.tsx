@@ -16,7 +16,7 @@ export function ExampleSection() {
   return (
     <section
       aria-labelledby="example-heading"
-      className="bg-paper py-24 text-ink md:py-32"
+      className="bg-paper py-16 text-ink md:py-20"
     >
       <div className="shell">
         <div className="relative">
@@ -30,19 +30,19 @@ export function ExampleSection() {
         <h2
           id="example-heading"
           data-reveal="words"
-          className="display-crop max-w-[20ch] font-display text-[clamp(2.25rem,5vw,4.75rem)] font-bold uppercase text-balance"
+          className="display-crop max-w-[20ch] font-display text-[clamp(2rem,4vw,3.75rem)] font-bold uppercase text-balance"
         >
           <SplitWords text="From bank transfers to check‑in at the gate." />
         </h2>
         </div>
 
-        <div className="mt-14 grid gap-10 md:mt-20 md:grid-cols-12 md:gap-12">
-          <div data-reveal="stagger" className="flex flex-col gap-10 md:col-span-5 md:pt-2">
+        <div className="mt-10 grid gap-8 md:mt-12 md:grid-cols-12 md:items-center md:gap-12">
+          <div data-reveal="stagger" className="flex flex-col gap-6 md:col-span-5">
             <div>
               <h3 className="font-display text-xl font-bold">
                 What IFCM had to handle
               </h3>
-              <p className="mt-3 max-w-[46ch] text-lg leading-relaxed text-ink/75 text-pretty">
+              <p className="mt-2 max-w-[46ch] text-base leading-relaxed text-ink/75 text-pretty">
                 Local and international participants register, often with
                 their families. Payments arrive by bank transfer, often one
                 person paying for several people. At the camp site, the team checks arrivals in where
@@ -51,7 +51,7 @@ export function ExampleSection() {
             </div>
             <div>
               <h3 className="font-display text-xl font-bold">What runs it now</h3>
-              <p className="mt-3 max-w-[46ch] text-lg leading-relaxed text-ink/75 text-pretty">
+              <p className="mt-2 max-w-[46ch] text-base leading-relaxed text-ink/75 text-pretty">
                 {study.summary}
               </p>
             </div>
@@ -77,7 +77,7 @@ export function ExampleSection() {
                 width={2880}
                 height={1800}
                 sizes="(min-width: 768px) 58vw, 100vw"
-                className="aspect-[16/10] w-full object-cover object-top"
+                className="aspect-[16/9] w-full object-cover object-top"
               />
               <span
                 data-scan-line

@@ -13,25 +13,25 @@ export function DeliverySection() {
   if (!study) return null;
 
   return (
-    <section aria-labelledby="delivery-heading" className="bg-ink text-paper">
+    <section aria-labelledby="delivery-heading" className="bg-ink py-16 text-paper md:py-20">
+      <div className="shell grid gap-8 md:grid-cols-12 md:items-center md:gap-12">
       <Link
         href={`/work/${study.slug}`}
         tabIndex={-1}
         aria-hidden="true"
         data-scroll="grow"
-        className="block overflow-hidden"
+        className="block overflow-hidden rounded-sm md:order-2 md:col-span-7"
       >
         <Image
           src={study.image}
           alt=""
           width={2938}
           height={1836}
-          sizes="100vw"
-          className="aspect-[4/3] w-full object-cover object-top md:aspect-[21/10]"
+          sizes="(min-width: 768px) 58vw, 100vw"
+          className="aspect-[16/9] w-full object-cover object-top"
         />
       </Link>
-      <div className="shell grid gap-6 py-14 md:grid-cols-12 md:py-20">
-        <div className="md:col-span-4 md:col-start-2">
+        <div className="md:order-1 md:col-span-5">
         <h2
           id="delivery-heading"
           className="font-display text-3xl font-bold uppercase tracking-tight md:text-4xl"
@@ -43,17 +43,9 @@ export function DeliverySection() {
             {study.name}
           </Link>
         </h2>
-        <ChevronMorph
-          poses={[LOGO, RISE]}
-          anchor="RISE"
-          start="top 85%"
-          end="top 45%"
-          className="mt-8 hidden aspect-[200/142] h-14 md:block"
-        />
-        </div>
-        <div data-reveal="up" className="md:col-span-6">
+        <div data-reveal="up" className="mt-4">
           <p className="max-w-[52ch] text-lg leading-relaxed text-paper/85 text-pretty">
-            The website above is the public side of one system. Behind it,
+            The website here is the public side of one system. Behind it,
             Orah Energy takes customer applications online, tracks meter
             installations from audit to go-live and gives technicians forms in
             the field. We maintain all of it.
@@ -64,6 +56,14 @@ export function DeliverySection() {
           >
             Read the Orah Energy case study
           </Link>
+        </div>
+        <ChevronMorph
+          poses={[LOGO, RISE]}
+          anchor="RISE"
+          start="top 85%"
+          end="top 45%"
+          className="mt-6 hidden aspect-[200/142] h-14 md:block"
+        />
         </div>
       </div>
     </section>

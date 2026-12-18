@@ -69,6 +69,34 @@ function placeBrackets(left: HTMLElement, right: HTMLElement): Px[] | null {
 }
 
 const mix = (a: number, b: number, t: number) => a + (b - a) * t;
+
+/**
+ * Keep the shape on screen. If its spot is above or below the window,
+ * the shape waits at that edge and rides in with the page, so the
+ * chevrons never leave the visitor's view on the homepage.
+ */
+function keepInView(caps: Px[]): Px[] {
+  const top = 84; // below the fixed header
+  const bottom = window.innerHeight - 28;
+  const left = 20;
+  const right = window.innerWidth - 20;
+  let y0 = Infinity, y1 = -Infinity, x0 = Infinity, x1 = -Infinity;
+  for (const c of caps) {
+    const r = (c.l + c.t) / 2;
+    y0 = Math.min(y0, c.y - r);
+    y1 = Math.max(y1, c.y + r);
+    x0 = Math.min(x0, c.x - r);
+    x1 = Math.max(x1, c.x + r);
+  }
+  let dy = 0;
+  if (y0 < top) dy = top - y0;
+  else if (y1 > bottom) dy = bottom - y1;
+  let dx = 0;
+  if (x0 < left) dx = left - x0;
+  else if (x1 > right) dx = right - x1;
+  if (!dx && !dy) return caps;
+  return caps.map((c) => ({ ...c, x: c.x + dx, y: c.y + dy }));
+}
 const ease = gsap.parseEase("power3.inOut");
 const clamp = gsap.utils.clamp(0, 1);
 
@@ -101,7 +129,8 @@ export function ChevronTrail() {
     // frame, so a change of target never shows as a jump.
     let cur: Px[] | null = null;
     let last = performance.now();
-    const follow = (target: Px[]) => {
+    const follow = (goal: Px[]) => {
+      const target = keepInView(goal);
       const now = performance.now();
       const dt = Math.min((now - last) / 1000, 0.1);
       last = now;
