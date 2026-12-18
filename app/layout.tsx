@@ -7,6 +7,7 @@ import { LenisProvider } from "@/components/lenis-provider";
 import { SiteHeader } from "@/components/site-header";
 import { SiteFooter } from "@/components/site-footer";
 import { Toaster } from "@/components/ui/sonner";
+import { MotionRoot } from "@/components/motion/motion-root";
 
 const display = Urbanist({
   subsets: ["latin"],
@@ -124,6 +125,7 @@ export default function RootLayout({
             {children}
           </main>
           <SiteFooter />
+          <MotionRoot />
         </LenisProvider>
         <Toaster />
       </body>

@@ -4,6 +4,7 @@ import { useState } from "react";
 import { IconCheck, IconCopy, IconMail } from "@tabler/icons-react";
 import { Button } from "@/components/ui/button";
 import { site } from "@/lib/site";
+import { SplitWords } from "@/components/motion/split-words";
 
 /**
  * Founder. Who leads the work, what he does, and the direct ways to
@@ -31,16 +32,17 @@ export function FounderSection() {
         <div className="md:col-span-6">
           <h2
             id="founder-heading"
+            data-reveal="words"
             className="display-crop font-display text-[clamp(2.5rem,6vw,5.75rem)] font-bold uppercase"
           >
-            {site.founder.name}
+            <SplitWords text={site.founder.name} />
           </h2>
           <p className="mt-4 text-lg font-semibold text-cobalt">
             {site.founder.role}
           </p>
         </div>
 
-        <div className="md:col-span-6 md:pt-3">
+        <div data-reveal="up" className="md:col-span-6 md:pt-3">
           <p className="max-w-[50ch] font-display text-2xl leading-snug font-semibold text-balance md:text-3xl">
             Practical software leadership from first brief to long-term
             support.

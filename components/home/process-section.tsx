@@ -3,6 +3,7 @@
 import { gsap } from "@/components/lenis-provider";
 import { useGsapScene } from "@/hooks/use-gsap";
 import { processSteps } from "@/lib/process";
+import { SplitWords } from "@/components/motion/split-words";
 
 /**
  * Process. The seven stages on one cobalt line, drawn as the visitor
@@ -38,9 +39,10 @@ export function ProcessSection() {
         <div className="grid gap-6 md:grid-cols-12 md:items-end">
           <h2
             id="process-heading"
+            data-reveal="words"
             className="display-crop font-display text-[clamp(2.25rem,5vw,4.75rem)] font-bold uppercase md:col-span-6"
           >
-            How we work.
+            <SplitWords text="How we work." />
           </h2>
           <p className="max-w-[44ch] text-lg leading-relaxed text-ink/70 md:col-span-5 md:col-start-8">
             Each project is different. We begin by understanding the problem,
@@ -58,6 +60,7 @@ export function ProcessSection() {
 
           <ol
             data-process-steps
+            data-reveal="stagger"
             className="grid gap-x-8 gap-y-10 sm:grid-cols-2 lg:grid-cols-4 xl:grid-cols-7 xl:gap-x-6"
           >
             {processSteps.map((step) => (

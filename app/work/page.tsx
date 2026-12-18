@@ -29,6 +29,7 @@ export default function WorkPage() {
               href={`/work/${lead.slug}`}
               tabIndex={-1}
               aria-hidden="true"
+              data-reveal="left"
               className="group block overflow-hidden rounded-sm bg-ink md:col-span-8"
             >
               <Image
@@ -41,7 +42,7 @@ export default function WorkPage() {
                 className="aspect-[16/10] w-full object-cover object-top transition-transform duration-500 ease-out group-hover:scale-[1.02] motion-reduce:transition-none"
               />
             </Link>
-            <div className="md:col-span-4 md:pt-2">
+            <div data-reveal="right" className="md:col-span-4 md:pt-2">
               <h2 className="font-display text-3xl font-bold tracking-tight md:text-4xl">
                 <Link
                   href={`/work/${lead.slug}`}
@@ -61,7 +62,7 @@ export default function WorkPage() {
           </article>
 
           {/* The rest at one shared scale */}
-          <ul className="mt-20 grid gap-x-10 gap-y-16 sm:grid-cols-2 lg:grid-cols-3 md:mt-28">
+          <ul data-reveal="stagger" className="mt-20 grid gap-x-10 gap-y-16 sm:grid-cols-2 lg:grid-cols-3 md:mt-28">
             {rest.map((study) => (
               <li key={study.slug}>
                 <article>

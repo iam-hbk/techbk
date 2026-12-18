@@ -7,6 +7,7 @@ import { gsap } from "@/components/lenis-provider";
 import { Button } from "@/components/ui/button";
 import { useGsapScene } from "@/hooks/use-gsap";
 import { site } from "@/lib/site";
+import { SplitWords } from "@/components/motion/split-words";
 
 const ParticleObject = dynamic(
   () =>
@@ -76,10 +77,10 @@ export function SiteFooter() {
       <div className="shell relative z-10 pt-28 pb-10 md:pt-40">
         <h2
           id="footer-heading"
-          data-footer-reveal
+          data-reveal="words"
           className="display-crop max-w-[14ch] font-display text-[clamp(2.75rem,8vw,8rem)] font-bold uppercase"
         >
-          Tell us what needs work.
+          <SplitWords text="Tell us what needs work." />
         </h2>
 
         <div

@@ -53,7 +53,7 @@ export default function ServicesPage() {
                     {service.summary}
                   </p>
                 </div>
-                <div className="md:col-span-6 md:col-start-7">
+                <div data-reveal="right" className="md:col-span-6 md:col-start-7">
                   <h3 className="text-base font-semibold text-ink/60">
                     What this can include
                   </h3>

@@ -16,7 +16,8 @@ export function DeliverySection() {
         href={`/work/${study.slug}`}
         tabIndex={-1}
         aria-hidden="true"
-        className="block"
+        data-scroll="grow"
+        className="block overflow-hidden"
       >
         <Image
           src={study.image}
@@ -39,7 +40,7 @@ export function DeliverySection() {
             {study.name}
           </Link>
         </h2>
-        <div className="md:col-span-6">
+        <div data-reveal="up" className="md:col-span-6">
           <p className="max-w-[52ch] text-lg leading-relaxed text-paper/85 text-pretty">
             The website above is the public side of one system. Behind it,
             Orah Energy takes customer applications online, tracks meter

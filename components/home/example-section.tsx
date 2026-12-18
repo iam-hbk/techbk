@@ -1,6 +1,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import { getCaseStudy } from "@/lib/work";
+import { SplitWords } from "@/components/motion/split-words";
 
 /**
  * Example. One client's starting point next to what they run today,
@@ -18,13 +19,14 @@ export function ExampleSection() {
       <div className="shell">
         <h2
           id="example-heading"
+          data-reveal="words"
           className="display-crop max-w-[20ch] font-display text-[clamp(2.25rem,5vw,4.75rem)] font-bold uppercase text-balance"
         >
-          From bank transfers to check‑in at the gate.
+          <SplitWords text="From bank transfers to check‑in at the gate." />
         </h2>
 
         <div className="mt-14 grid gap-10 md:mt-20 md:grid-cols-12 md:gap-12">
-          <div className="flex flex-col gap-10 md:col-span-5 md:pt-2">
+          <div data-reveal="left" className="flex flex-col gap-10 md:col-span-5 md:pt-2">
             <div>
               <h3 className="font-display text-xl font-bold">
                 What IFCM had to handle
@@ -50,7 +52,7 @@ export function ExampleSection() {
             </Link>
           </div>
 
-          <figure className="md:col-span-7">
+          <figure data-reveal="right" className="md:col-span-7">
             <Link
               href={`/work/${study.slug}`}
               tabIndex={-1}

@@ -8,23 +8,30 @@ export function WhereWeEnter() {
   return (
     <section
       aria-labelledby="enter-heading"
-      className="bg-paper py-24 text-ink md:py-28"
+      className="overflow-hidden bg-paper py-24 text-ink md:py-28"
     >
       <div className="shell grid gap-10 md:grid-cols-12">
         <h2
           id="enter-heading"
-          className="display-crop font-display text-[clamp(2.75rem,7.5vw,7.5rem)] font-bold uppercase md:col-span-10"
+          data-scroll="line"
+          className="display-crop font-display text-[clamp(2.75rem,9vw,9.5rem)] font-bold uppercase md:col-span-12 md:whitespace-nowrap"
         >
-          Start with what you have.
+          <span data-line className="block">
+            Start with
+          </span>
+          <span data-line className="block pl-[8vw] text-cobalt">
+            what you have.
+          </span>
         </h2>
         <div className="grid gap-10 md:col-span-12 md:grid-cols-12 md:gap-10">
-          <p className="max-w-[40ch] text-xl leading-relaxed text-ink/75 text-pretty md:col-span-5">
+          <p data-reveal="up" className="max-w-[40ch] text-xl leading-relaxed text-ink/75 text-pretty md:col-span-5">
             Bring us an early idea, an existing product, a manual process or
             software that needs attention. We will help you decide what to do
             next and can stay through delivery.
           </p>
           <ul
             aria-label="Project states we can start from"
+            data-reveal="stagger"
             className="grid gap-x-10 sm:grid-cols-2 md:col-span-6 md:col-start-7"
           >
             {entryStates.map((state) => (

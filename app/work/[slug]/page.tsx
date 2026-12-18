@@ -100,7 +100,7 @@ export default async function CaseStudyPage({
 
       {/* Lead image */}
       <figure className="shell">
-        <div className="overflow-hidden rounded-sm bg-ink">
+        <div data-scroll="grow" className="overflow-hidden rounded-sm bg-ink">
           <Image
             src={study.image}
             alt={study.imageAlt}
@@ -138,7 +138,7 @@ export default async function CaseStudyPage({
             >
               What it does
             </h2>
-            <ul className="mt-6 flex max-w-[62ch] flex-col">
+            <ul data-reveal="stagger" className="mt-6 flex max-w-[62ch] flex-col">
               {study.features.map((f) => (
                 <li
                   key={f}

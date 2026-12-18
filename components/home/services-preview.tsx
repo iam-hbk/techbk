@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { services } from "@/lib/services";
+import { SplitWords } from "@/components/motion/split-words";
 
 /**
  * Services. The heading stays outside the list; each service is one
@@ -16,9 +17,10 @@ export function ServicesPreview() {
           <div className="md:sticky md:top-28">
           <h2
             id="services-heading"
+            data-reveal="words"
             className="display-crop font-display text-[clamp(2.25rem,4.6vw,4.5rem)] font-bold uppercase"
           >
-            Five ways we help.
+            <SplitWords text="Five ways we help." />
           </h2>
           <p className="mt-6 max-w-[34ch] text-lg leading-relaxed text-ink/70">
             Pick the one closest to what you need, or keep the same team from
@@ -27,7 +29,7 @@ export function ServicesPreview() {
           </div>
         </div>
 
-        <ul className="md:col-span-8">
+        <ul data-reveal="stagger" className="md:col-span-8">
           {services.map((service) => (
             <li key={service.slug} className="border-t border-ink/15 last:border-b">
               <Link

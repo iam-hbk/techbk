@@ -20,30 +20,58 @@ const heroPoster = "/assets/hero-poster.jpg";
  */
 export function HeroSection() {
   const ref = useGsapScene<HTMLElement>((_ctx, scope) => {
-    gsap.from("[data-hero-line]", {
-      yPercent: 24,
-      opacity: 0,
-      duration: 0.9,
-      ease: "power3.out",
-      stagger: 0.08,
-      delay: 0.1,
-    });
-    gsap.from("[data-hero-foot]", {
-      y: 16,
-      opacity: 0,
-      duration: 0.8,
-      ease: "power3.out",
-      delay: 0.45,
-    });
-    gsap.to("[data-hero-media]", {
-      yPercent: 8,
-      ease: "none",
-      scrollTrigger: {
-        trigger: scope,
-        start: "top top",
-        end: "bottom top",
-        scrub: 0.6,
-      },
+    // Entrance, timed to land as the route curtain lifts: the film
+    // settles, then each headline line rises out of its own mask.
+    const intro = gsap.timeline({ delay: 0.45 });
+    intro
+      .from("[data-hero-media]", {
+        scale: 1.12,
+        opacity: 0,
+        duration: 1.6,
+        ease: "expo.out",
+      })
+      .from(
+        "[data-hero-line]",
+        {
+          yPercent: 110,
+          rotate: 3,
+          duration: 1.2,
+          ease: "expo.out",
+          stagger: 0.11,
+        },
+        0.15
+      )
+      .from(
+        "[data-hero-foot] > *",
+        { y: 30, opacity: 0, duration: 1, ease: "expo.out", stagger: 0.1 },
+        0.55
+      );
+
+    // Laptop and up: the opening is held while the next section rises
+    // over it like a sheet. The camera pushes into the film and the
+    // words drift back.
+    const mm = gsap.matchMedia();
+    mm.add("(min-width: 768px)", () => {
+      const out = gsap.timeline({
+        scrollTrigger: {
+          trigger: scope,
+          start: "top top",
+          end: "bottom top",
+          scrub: 0.5,
+        },
+      });
+      out
+        .to(
+          "[data-hero-media] img, [data-hero-media] video",
+          { scale: 1.22, ease: "none" },
+          0
+        )
+        .to("[data-hero-shade]", { opacity: 0.75, ease: "none" }, 0)
+        .to(
+          "[data-hero-copy]",
+          { yPercent: -18, scale: 0.92, opacity: 0, ease: "none" },
+          0
+        );
     });
   });
 
@@ -51,7 +79,7 @@ export function HeroSection() {
     <section
       ref={ref}
       aria-labelledby="hero-heading"
-      className="relative isolate flex min-h-[100svh] flex-col overflow-hidden bg-ink text-paper"
+      className="relative isolate z-0 flex min-h-[100svh] flex-col overflow-hidden bg-ink text-paper md:sticky md:top-0"
     >
       <div
         data-hero-media
@@ -77,22 +105,32 @@ export function HeroSection() {
           src={heroVideo}
         />
         <div className="absolute inset-0 bg-ink/35" />
+        <div data-hero-shade className="absolute inset-0 bg-ink opacity-0" />
         <div className="absolute inset-x-0 bottom-0 h-2/3 bg-gradient-to-t from-ink to-transparent md:inset-y-0 md:left-0 md:h-auto md:w-3/4 md:bg-gradient-to-r md:from-ink md:via-ink/70" />
       </div>
 
-      <div className="shell flex flex-1 flex-col justify-end pt-28 pb-10 md:pb-14">
+      <div
+        data-hero-copy
+        className="shell flex flex-1 origin-bottom-left flex-col justify-end pt-28 pb-10 md:pb-14"
+      >
         <h1
           id="hero-heading"
           className="display-crop font-display text-[clamp(2.6rem,9.6vw,4rem)] font-bold uppercase md:text-[clamp(4rem,6.1vw,7.25rem)]"
         >
-          <span data-hero-line className="block">
-            Software,
+          <span className="block overflow-hidden pb-[0.06em]">
+            <span data-hero-line className="block origin-bottom-left">
+              Software,
+            </span>
           </span>
-          <span data-hero-line className="block text-structure">
-            built for the way
+          <span className="block overflow-hidden pb-[0.06em]">
+            <span data-hero-line className="block origin-bottom-left text-structure">
+              built for the way
+            </span>
           </span>
-          <span data-hero-line className="block text-structure">
-            your organisation works.
+          <span className="block overflow-hidden pb-[0.06em]">
+            <span data-hero-line className="block origin-bottom-left text-structure">
+              your organisation works.
+            </span>
           </span>
         </h1>
 
