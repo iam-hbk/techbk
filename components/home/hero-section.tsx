@@ -45,7 +45,7 @@ function Bracket({ side }: { side: "left" | "right" }) {
       viewBox={side === "left" ? "0 0 100 142" : "100 0 100 142"}
       fill="none"
       aria-hidden="true"
-      className="h-[72%] w-auto shrink-0 text-cobalt"
+      className="h-[36%] w-auto shrink-0 text-cobalt md:h-[72%]"
     >
       {paths.map((p) => (
         <path key={p.d.slice(0, 12)} d={p.d} fill="currentColor" fillOpacity={p.o} />
@@ -175,7 +175,7 @@ export function HeroSection() {
             <Bracket side="left" />
             <div
               ref={winRef}
-              className="relative mx-[2%] aspect-[16/10] h-[82%] overflow-hidden rounded-[14px] bg-navy shadow-[0_40px_90px_-40px_rgba(40,85,245,0.55)]"
+              className="relative mx-[2%] aspect-[16/10] h-[56%] shrink-0 overflow-hidden md:h-[82%] rounded-[14px] bg-navy shadow-[0_40px_90px_-40px_rgba(40,85,245,0.55)]"
             >
               {SHOW.map((study, i) => (
                 <div
