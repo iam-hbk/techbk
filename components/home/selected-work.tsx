@@ -3,7 +3,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import { gsap } from "@/components/lenis-provider";
-import { SplitWords } from "@/components/motion/split-words";
+import { SplitChars } from "@/components/motion/split-chars";
 import { useGsapScene } from "@/hooks/use-gsap";
 import { caseStudies } from "@/lib/work";
 
@@ -97,10 +97,10 @@ export function SelectedWork() {
         <div className="shell grid gap-6 md:grid-cols-12 md:items-end lg:motion-safe:pt-24">
           <h2
             id="work-heading"
-            data-reveal="words"
+            data-reveal="chars"
             className="display-crop font-display text-[clamp(2.25rem,5vw,4.75rem)] font-bold uppercase md:col-span-8"
           >
-            <SplitWords text="Work our clients use." />
+            <SplitChars text="Work our clients use." />
           </h2>
           <p className="max-w-[44ch] text-lg leading-relaxed text-paper/70 md:col-span-4">
             {caseStudies.length} projects, each published with the client’s

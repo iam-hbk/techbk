@@ -53,6 +53,104 @@ export function MotionRoot() {
           });
         });
 
+        gsap.utils.toArray<HTMLElement>("[data-reveal='blur']").forEach((el) => {
+          gsap.from(el, {
+            filter: "blur(14px)",
+            opacity: 0,
+            scale: 1.04,
+            duration: 1.1,
+            ease: EASE,
+            delay: d(el),
+            scrollTrigger: at(el),
+          });
+        });
+
+        gsap.utils.toArray<HTMLElement>("[data-reveal='chars']").forEach((el) => {
+          gsap.from(el.querySelectorAll(".sc"), {
+            yPercent: 100,
+            opacity: 0,
+            duration: 0.8,
+            ease: EASE,
+            stagger: 0.025,
+            delay: d(el),
+            scrollTrigger: at(el, "top 90%"),
+          });
+        });
+
+        // Letters fly in from scattered places and lock into the name.
+        gsap.utils.toArray<HTMLElement>("[data-reveal='scatter']").forEach((el) => {
+          gsap.from(el.querySelectorAll(".sc"), {
+            x: () => gsap.utils.random(-260, 260),
+            y: () => gsap.utils.random(-180, 180),
+            rotate: () => gsap.utils.random(-70, 70),
+            opacity: 0,
+            duration: 1.4,
+            ease: "expo.out",
+            stagger: { each: 0.03, from: "random" },
+            delay: d(el),
+            scrollTrigger: at(el, "top 80%"),
+          });
+        });
+
+        // Rows fold down into place, like a list being opened.
+        gsap.utils.toArray<HTMLElement>("[data-reveal='flip']").forEach((el) => {
+          gsap.from(el.children, {
+            rotateX: -75,
+            transformPerspective: 900,
+            transformOrigin: "50% 0%",
+            opacity: 0,
+            duration: 1,
+            ease: EASE,
+            stagger: 0.09,
+            delay: d(el),
+            scrollTrigger: at(el, "top 80%"),
+          });
+        });
+
+        // Loose items, scattered and tilted, settle into an ordered list
+        // as the visitor scrolls.
+        gsap.utils.toArray<HTMLElement>("[data-scroll='gather']").forEach((el) => {
+          gsap.from(el.children, {
+            x: () => gsap.utils.random(-140, 140),
+            y: () => gsap.utils.random(-90, 90),
+            rotate: () => gsap.utils.random(-9, 9),
+            opacity: 0.35,
+            ease: "none",
+            stagger: 0.02,
+            scrollTrigger: {
+              trigger: el,
+              start: "top 92%",
+              end: "center 55%",
+              scrub: 0.6,
+            },
+          });
+        });
+
+        // A check-in scanner line passes down the picture and uncovers it.
+        gsap.utils.toArray<HTMLElement>("[data-scroll='scan']").forEach((el) => {
+          const line = el.querySelector<HTMLElement>("[data-scan-line]");
+          const media = el.querySelector("img");
+          const st = {
+            trigger: el,
+            start: "top 82%",
+            end: "center 50%",
+            scrub: 0.5,
+          };
+          if (media) {
+            gsap.fromTo(
+              media,
+              { clipPath: "inset(0% 0% 100% 0%)" },
+              { clipPath: "inset(0% 0% 0% 0%)", ease: "none", scrollTrigger: st }
+            );
+          }
+          if (line) {
+            gsap
+              .timeline({ scrollTrigger: st })
+              .fromTo(line, { y: 0 }, { y: () => el.offsetHeight - 3, ease: "none", duration: 1 })
+              .to(line, { opacity: 0, duration: 0.1 }, 0.95);
+          }
+        });
+
         gsap.utils.toArray<HTMLElement>("[data-reveal='up']").forEach((el) => {
           gsap.from(el, {
             y: 28,

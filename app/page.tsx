@@ -12,7 +12,7 @@ export default function Home() {
     <>
       <HeroSection />
       {/* The rest of the page rises over the held opening like a sheet. */}
-      <div className="relative z-10 bg-paper shadow-[0_-40px_80px_-30px_rgba(8,11,18,0.7)]">
+      <div className="relative z-10 bg-paper shadow-[0_-40px_80px_-30px_rgba(8,11,18,0.7)] md:motion-safe:-mt-[100svh]">
       <ExampleSection />
       <DeliverySection />
       <WhereWeEnter />

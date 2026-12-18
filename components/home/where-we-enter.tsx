@@ -31,7 +31,7 @@ export function WhereWeEnter() {
           </p>
           <ul
             aria-label="Project states we can start from"
-            data-reveal="stagger"
+            data-scroll="gather"
             className="grid gap-x-10 sm:grid-cols-2 md:col-span-6 md:col-start-7"
           >
             {entryStates.map((state) => (

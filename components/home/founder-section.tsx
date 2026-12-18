@@ -4,7 +4,7 @@ import { useState } from "react";
 import { IconCheck, IconCopy, IconMail } from "@tabler/icons-react";
 import { Button } from "@/components/ui/button";
 import { site } from "@/lib/site";
-import { SplitWords } from "@/components/motion/split-words";
+import { SplitChars } from "@/components/motion/split-chars";
 
 /**
  * Founder. Who leads the work, what he does, and the direct ways to
@@ -32,10 +32,10 @@ export function FounderSection() {
         <div className="md:col-span-6">
           <h2
             id="founder-heading"
-            data-reveal="words"
+            data-reveal="scatter"
             className="display-crop font-display text-[clamp(2.5rem,6vw,5.75rem)] font-bold uppercase"
           >
-            <SplitWords text={site.founder.name} />
+            <SplitChars text={site.founder.name} />
           </h2>
           <p className="mt-4 text-lg font-semibold text-cobalt">
             {site.founder.role}

@@ -26,7 +26,7 @@ export function ExampleSection() {
         </h2>
 
         <div className="mt-14 grid gap-10 md:mt-20 md:grid-cols-12 md:gap-12">
-          <div data-reveal="left" className="flex flex-col gap-10 md:col-span-5 md:pt-2">
+          <div data-reveal="stagger" className="flex flex-col gap-10 md:col-span-5 md:pt-2">
             <div>
               <h3 className="font-display text-xl font-bold">
                 What IFCM had to handle
@@ -52,12 +52,13 @@ export function ExampleSection() {
             </Link>
           </div>
 
-          <figure data-reveal="right" className="md:col-span-7">
+          <figure className="md:col-span-7">
             <Link
               href={`/work/${study.slug}`}
               tabIndex={-1}
               aria-hidden="true"
-              className="block overflow-hidden rounded-sm bg-ink shadow-[0_30px_60px_-40px_rgba(8,11,18,0.6)]"
+              data-scroll="scan"
+              className="relative block overflow-hidden rounded-sm bg-ink shadow-[0_30px_60px_-40px_rgba(8,11,18,0.6)]"
             >
               <Image
                 src={study.image}
@@ -66,6 +67,11 @@ export function ExampleSection() {
                 height={1800}
                 sizes="(min-width: 768px) 58vw, 100vw"
                 className="aspect-[16/10] w-full object-cover object-top"
+              />
+              <span
+                data-scan-line
+                aria-hidden="true"
+                className="pointer-events-none absolute inset-x-0 top-0 hidden h-[3px] bg-cobalt shadow-[0_0_24px_4px_rgba(40,85,245,0.6)] motion-safe:block"
               />
             </Link>
             <figcaption className="mt-3 text-sm text-ink/60">
