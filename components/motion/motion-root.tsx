@@ -166,8 +166,12 @@ export function MotionRoot() {
       ScrollTrigger.refresh();
     });
 
+    // Measure again once the new page has finished rising into place.
+    const settle = window.setTimeout(() => ScrollTrigger.refresh(), 1400);
+
     return () => {
       cancelled = true;
+      window.clearTimeout(settle);
       ctx?.revert();
     };
   }, [pathname]);
